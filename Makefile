@@ -3,7 +3,7 @@ SHELL := /bin/sh
 BINARY := bin/haven
 VERSION ?= 0.1.0
 
-.PHONY: build test vet fmt run init clean docker sdk-ts sdk-py
+.PHONY: build test vet fmt run init clean docker sdk-ts sdk-py deploy-site
 
 build:
 	go build -trimpath -ldflags="-s -w" -o $(BINARY) ./cmd/haven
@@ -34,3 +34,6 @@ sdk-ts:
 
 sdk-py:
 	python3 -m py_compile sdk/python/haven/__init__.py
+
+deploy-site:
+	./scripts/deploy_pages.sh

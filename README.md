@@ -126,7 +126,7 @@ The live console is a static, seeded demo. No signup, no server and no data leav
   <img src="docs/media/game.gif" width="760" alt="Boundary Guardian gameplay">
 </p>
 
-The website lives in [`website/`](website/) and deploys to GitHub Pages through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The demo console is a static build of the real console with a mock API shim; the production console is embedded in the Go binary.
+The website lives in [`website/`](website/) and deploys to GitHub Pages from the generated `gh-pages` branch via [`scripts/deploy_pages.sh`](scripts/deploy_pages.sh). The demo console is a static build of the real console with a mock API shim; the production console is embedded in the Go binary.
 
 ---
 
@@ -763,7 +763,7 @@ Use the Compose file for a local stack. The image runs as a non-root user and in
 
 ### GitHub Pages
 
-The marketing site and browser demos deploy from `website/` through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow uses the official Pages actions and the `/haven/` subpath. All site links are relative so the same files work locally, on Pages and behind any prefix.
+The marketing site and browser demos in `website/` deploy from the generated `gh-pages` branch. Run [`scripts/deploy_pages.sh`](scripts/deploy_pages.sh) after changing site files; it checks the `/haven/` subpath links and force-pushes the static files to `gh-pages`. All site links are relative so the same files work locally, on Pages and behind any prefix.
 
 ### Health check
 

@@ -61,6 +61,9 @@ python3 -m http.server 8091 --directory /tmp/haven-pages
 # open http://127.0.0.1:8091/haven/
 ```
 
+Maintainers deploy the site with `./scripts/deploy_pages.sh`. The `gh-pages`
+branch is generated; do not edit it by hand.
+
 ## Code style
 
 - Go: standard library first, `gofmt`, small packages, explicit errors. Do not
