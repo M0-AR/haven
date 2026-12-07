@@ -1,0 +1,738 @@
+openapi: 3.0.3
+info:
+  title: Haven API
+  version: 0.1.0
+  description: |
+    Data residency vault and AI gateway. Authenticate with
+    `Authorization: Bearer <bootstrap-token-or-hv-key>`.
+    Detection offsets are UTF-8 byte offsets.
+servers:
+  - url: http://127.0.0.1:8080
+security:
+  - bearerAuth: []
+tags:
+  - name: Vault
+  - name: Detection
+  - name: Subjects
+  - name: Policies
+  - name: Audit
+  - name: AI
+  - name: Operations
+paths:
+  /healthz:
+    get:
+      tags: [Operations]
+      summary: Liveness and version
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  uptime_seconds: { type: integer }
+                  version: { type: string }
+  /v1/packs:
+    get:
+      tags: [Operations]
+      summary: List country packs
+      security: []
+      responses:
+        "200":
+          description: Country packs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  packs:
+                    type: array
+                    items: { $ref: "#/components/schemas/Pack" }
+  /v1/packs/{code}:
+    get:
+      tags: [Operations]
+      summary: Get one country pack
+      security: []
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Pack
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pack" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/detect:
+    post:
+      tags: [Detection]
+      summary: Detect entities in text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string }
+                country: { type: string }
+      responses:
+        "200":
+          description: Matches
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  matches:
+                    type: array
+                    items: { $ref: "#/components/schemas/Match" }
+                  count: { type: integer }
+                  country: { type: string }
+  /v1/tokenize:
+    post:
+      tags: [Vault]
+      summary: Tokenize one value
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value, field]
+              properties:
+                value: { type: string }
+                field: { type: string }
+                subject_ref: { type: string }
+                country: { type: string }
+                vault_id: { type: string }
+      responses:
+        "200":
+          description: Token
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Token" }
+        "400": { $ref: "#/components/responses/Error" }
+  /v1/tokenize/text:
+    post:
+      tags: [Vault]
+      summary: Detect and tokenize every match in text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string }
+                subject_ref: { type: string }
+                country: { type: string }
+                vault_id: { type: string }
+      responses:
+        "200":
+          description: Redacted text
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  text: { type: string }
+                  count: { type: integer }
+                  matches:
+                    type: array
+                    items: { $ref: "#/components/schemas/TextMatch" }
+  /v1/detokenize:
+    post:
+      tags: [Vault]
+      summary: Policy-checked reveal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, purpose]
+              properties:
+                token: { type: string }
+                purpose: { type: string }
+      responses:
+        "200":
+          description: Revealed or masked value
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  value: { type: string }
+                  mask: { type: string, enum: [none, partial, full] }
+                  field: { type: string }
+                  decision: { type: string }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/values:
+    get:
+      tags: [Vault]
+      summary: List masked values
+      parameters:
+        - name: subject_ref
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Values
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  values:
+                    type: array
+                    items: { $ref: "#/components/schemas/Value" }
+                  count: { type: integer }
+  /v1/values/query:
+    post:
+      tags: [Vault]
+      summary: Blind-index lookup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value]
+              properties:
+                value: { type: string }
+      responses:
+        "200":
+          description: Matched values
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  values:
+                    type: array
+                    items: { $ref: "#/components/schemas/Value" }
+  /v1/values/erase:
+    post:
+      tags: [Vault]
+      summary: Erase one token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        "200": { description: Erased }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/subjects/{ref}:
+    get:
+      tags: [Subjects]
+      summary: Masked subject record and audit trail
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Subject
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  subject_ref: { type: string }
+                  count: { type: integer }
+                  values:
+                    type: array
+                    items: { $ref: "#/components/schemas/Value" }
+                  audit:
+                    type: array
+                    items: { $ref: "#/components/schemas/AuditEvent" }
+  /v1/subjects/{ref}/export:
+    get:
+      tags: [Subjects]
+      summary: DSAR JSON export
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Export
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/subjects/{ref}/erase:
+    post:
+      tags: [Subjects]
+      summary: Erase every value for a subject
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Erased
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  subject_ref: { type: string }
+                  erased: { type: integer }
+  /v1/logs/redact:
+    post:
+      tags: [Vault]
+      summary: Redact up to 1,000 log lines
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lines]
+              properties:
+                lines:
+                  type: array
+                  maxItems: 1000
+                  items: { type: string }
+                subject_ref: { type: string }
+                country: { type: string }
+                vault_id: { type: string }
+      responses:
+        "200":
+          description: Redacted lines
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lines:
+                    type: array
+                    items: { type: string }
+                  count: { type: integer }
+                  line_count: { type: integer }
+  /v1/flows:
+    get:
+      tags: [Operations]
+      summary: List data flows
+      responses:
+        "200":
+          description: Flows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  flows:
+                    type: array
+                    items: { $ref: "#/components/schemas/Flow" }
+    post:
+      tags: [Operations]
+      summary: Register a data flow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, source, destination]
+              properties:
+                name: { type: string }
+                source: { type: string }
+                destination: { type: string }
+                status: { type: string }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Flow" }
+  /v1/policies:
+    get:
+      tags: [Policies]
+      summary: List policies
+      responses:
+        "200":
+          description: Policies
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  policies:
+                    type: array
+                    items: { $ref: "#/components/schemas/Policy" }
+    post:
+      tags: [Policies]
+      summary: Create a policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Policy" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Policy" }
+  /v1/policies/{id}:
+    delete:
+      tags: [Policies]
+      summary: Delete a policy
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/policies/simulate:
+    post:
+      tags: [Policies]
+      summary: Evaluate without counters or audit side effects
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action: { type: string }
+                field: { type: string }
+                role: { type: string }
+                purpose: { type: string }
+                ip: { type: string }
+      responses:
+        "200":
+          description: Decision
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Decision" }
+  /v1/audit:
+    get:
+      tags: [Audit]
+      summary: List audit events
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 100 }
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  events:
+                    type: array
+                    items: { $ref: "#/components/schemas/AuditEvent" }
+                  count: { type: integer }
+  /v1/audit/verify:
+    get:
+      tags: [Audit]
+      summary: Verify the hash chain
+      responses:
+        "200":
+          description: Verification
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  events: { type: integer }
+  /v1/audit/checkpoint:
+    post:
+      tags: [Audit]
+      summary: Create an HMAC-signed checkpoint
+      responses:
+        "200":
+          description: Checkpoint
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/stats:
+    get:
+      tags: [Operations]
+      summary: Tenant counters
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/export:
+    get:
+      tags: [Audit]
+      summary: Export tenant evidence bundle
+      responses:
+        "200":
+          description: Evidence bundle
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/me:
+    get:
+      tags: [Operations]
+      summary: Current tenant and role
+      responses:
+        "200":
+          description: Identity
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/keys:
+    get:
+      tags: [Operations]
+      summary: List API keys (owner only)
+      responses:
+        "200":
+          description: Keys
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  keys:
+                    type: array
+                    items: { $ref: "#/components/schemas/APIKey" }
+                  count: { type: integer }
+        "403": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [Operations]
+      summary: Create a scoped API key (owner only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                role: { type: string, example: member }
+      responses:
+        "201":
+          description: Created; the raw key is returned once
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  key: { type: string }
+                  id: { type: string }
+                  name: { type: string }
+                  role: { type: string }
+                  created_at: { type: string }
+        "403": { $ref: "#/components/responses/Error" }
+  /v1/keys/{id}:
+    delete:
+      tags: [Operations]
+      summary: Revoke an API key (owner only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  id: { type: string }
+        "404": { $ref: "#/components/responses/Error" }
+  /v1/chat/completions:
+    post:
+      tags: [AI]
+      summary: OpenAI-compatible AI gateway
+      description: |
+        Detects and tokenizes prompt entities before egress, then restores
+        tokens in the response. Requires an upstream provider key on the server.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model, messages]
+              properties:
+                model: { type: string }
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role: { type: string }
+                      content: {}
+                stream: { type: boolean }
+      responses:
+        "200":
+          description: Completion or SSE stream
+          content:
+            application/json:
+              schema:
+                type: object
+            text/event-stream:
+              schema: { type: string }
+        "502": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+  schemas:
+    Pack:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+        law: { type: string }
+        timezone: { type: string }
+        currency: { type: string }
+        types:
+          type: array
+          items: { type: string }
+    Match:
+      type: object
+      properties:
+        type: { type: string }
+        value: { type: string }
+        start: { type: integer, description: UTF-8 byte offset }
+        end: { type: integer, description: UTF-8 byte offset }
+        confidence: { type: number }
+        country: { type: string }
+    TextMatch:
+      allOf:
+        - $ref: "#/components/schemas/Match"
+        - type: object
+          properties:
+            token: { type: string }
+            masked: { type: string }
+            created: { type: boolean }
+    Token:
+      type: object
+      properties:
+        token: { type: string }
+        field: { type: string }
+        type: { type: string }
+        masked: { type: string }
+        created: { type: boolean }
+        subject_ref: { type: string }
+    Value:
+      type: object
+      properties:
+        id: { type: string }
+        token: { type: string }
+        field: { type: string }
+        subject_ref: { type: string }
+        masked: { type: string }
+        created_at: { type: string }
+        erased_at: { type: string }
+    Policy:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        effect: { type: string, enum: [allow, deny] }
+        roles:
+          type: array
+          items: { type: string }
+        actions:
+          type: array
+          items: { type: string }
+        fields:
+          type: array
+          items: { type: string }
+        purposes:
+          type: array
+          items: { type: string }
+        mask: { type: string, enum: [none, partial, full] }
+        max_per_hour: { type: integer }
+        time_start: { type: string, example: "07:00" }
+        time_end: { type: string, example: "20:00" }
+        timezone: { type: string, example: Asia/Dubai }
+        networks:
+          type: array
+          items: { type: string }
+    Decision:
+      type: object
+      properties:
+        allow: { type: boolean }
+        mask: { type: string }
+        reason: { type: string }
+        rule_id: { type: string }
+    AuditEvent:
+      type: object
+      properties:
+        id: { type: string }
+        seq: { type: integer }
+        ts: { type: string }
+        actor: { type: string }
+        action: { type: string }
+        subject_ref: { type: string }
+        token: { type: string }
+        decision: { type: string }
+        reason: { type: string }
+        ip: { type: string }
+        metadata: { type: string }
+        prev_hash: { type: string }
+        hash: { type: string }
+    APIKey:
+      type: object
+      properties:
+        id: { type: string }
+        tenant_id: { type: string }
+        name: { type: string }
+        role: { type: string }
+        created_at: { type: string }
+        revoked_at: { type: string }
+    Flow:
+      type: object
+      properties:
+        id: { type: string }
+        tenant_id: { type: string }
+        name: { type: string }
+        source: { type: string }
+        destination: { type: string }
+        status: { type: string }
+        last_seen: { type: string }
+        created_at: { type: string }

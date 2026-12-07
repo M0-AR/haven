@@ -1,0 +1,24 @@
+services:
+  haven:
+    build: .
+    image: haven:0.1.0
+    ports:
+      - "${HAVEN_PORT:-8080}:8080"
+    environment:
+      HAVEN_DATA_DIR: /data
+      HAVEN_ADDR: ":8080"
+      HAVEN_ORG: "${HAVEN_ORG:-Acme}"
+      HAVEN_COUNTRY: "${HAVEN_COUNTRY:-AE}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+    volumes:
+      - haven-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  haven-data:

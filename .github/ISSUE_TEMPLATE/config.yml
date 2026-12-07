@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/M0-AR/haven#readme
+    about: Quickstart, features, API, and the beginner guide.
+  - name: Security report
+    url: https://github.com/M0-AR/haven/security/policy
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Questions and ideas
+    url: https://github.com/M0-AR/haven/discussions
+    about: Ask for help or discuss a design before opening an issue.

@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+*.go text
+*.mod text
+*.sum text
+*.md text
+*.yml text
+*.yaml text
+*.json text
+*.html text
+*.css text
+*.js text
+*.ts text
+*.py text
+*.sh text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.woff2 binary
+*.ico binary
+
+website/assets/vendor/** linguist-vendored
+sdk/typescript/package-lock.json linguist-generated
+docs/media/** linguist-documentation

@@ -1,0 +1,15 @@
+data/
+bin/
+.env
+*.db
+*.db-shm
+*.db-wal
+master.key
+sdk/typescript/node_modules/
+sdk/typescript/dist/
+sdk/python/build/
+sdk/python/dist/
+sdk/python/*.egg-info/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,50 @@
+Haven Proprietary License v1.0
+
+Copyright (c) 2026 Haven. All rights reserved.
+
+This software, including its source code, documentation, designs, and any
+associated materials (the "Software"), is proprietary and is made available
+for viewing and non-production evaluation only.
+
+1. Limited permission
+
+   You may view and evaluate the Software for the purpose of deciding whether
+   to obtain a commercial license. You may run the Software locally, with
+   non-production data, for that evaluation.
+
+2. Restrictions
+
+   Unless you have a separate written commercial license from Haven, you may
+   not:
+
+   a. use the Software in production or to process real personal data;
+   b. copy, reproduce, or store the Software beyond what is needed to view it;
+   c. modify, adapt, translate, or create derivative works of the Software;
+   d. distribute, publish, sublicense, sell, rent, lease, or lend the Software;
+   e. host the Software as a service or include it in a product or service;
+   f. remove or alter any copyright, license, or attribution notices.
+
+3. Contributions
+
+   By submitting a contribution, you grant Haven a perpetual, irrevocable,
+   worldwide, royalty-free, transferable license to use, modify, distribute,
+   and commercialize your contribution, and you confirm that you have the
+   right to grant that license. Do not submit confidential or third-party
+   code you cannot license.
+
+4. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+   FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF THE SOFTWARE.
+
+5. Commercial licensing
+
+   For production use, redistribution, or a commercial license, contact the
+   maintainers through https://github.com/M0-AR/haven.
+
+This license is not an open source license. It does not grant any rights
+beyond those expressly stated above.

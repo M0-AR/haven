@@ -1,0 +1,43 @@
+name: Feature request
+description: Propose a capability, integration, or improvement.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Haven is deliberately small. Explain the problem before the solution,
+        and say what you would trade away to keep the surface area small.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who has this problem, and what happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Haven do? Include the API or UI shape if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other tools, or a smaller version.
+  - type: textarea
+    id: residency
+    attributes:
+      label: Residency and security impact
+      description: Does this add an egress path, a new secret, or a new region?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: This request does not require sending real personal data to a third party.
+          required: true

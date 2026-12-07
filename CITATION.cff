@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Haven in research, cite this repository."
+title: "Haven: a data residency vault for AI"
+type: software
+authors:
+  - name: "Haven Contributors"
+repository-code: "https://github.com/M0-AR/haven"
+url: "https://m0-ar.github.io/haven/"
+version: "0.1.0"
+date-released: "2026-12-02"
+license: "LicenseRef-Proprietary"
+license-url: "https://github.com/M0-AR/haven/blob/main/LICENSE"
+keywords:
+  - data residency
+  - tokenization
+  - privacy
+  - artificial intelligence
+  - Arabic NLP
+  - audit
+abstract: >-
+  Haven is a self-hosted data residency vault for AI workloads. It detects
+  sensitive values, replaces them with stable tokens, enforces deny-by-default
+  reveal policies, and records every decision in a hash-chained audit log. It
+  ships with 19 country packs, an OpenAI-compatible gateway, DSR primitives,
+  and log redaction.

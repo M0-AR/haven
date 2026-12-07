@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploy — Haven</title>
+  <meta name="description" content="Run Haven as one binary or one container, initialize the vault once, put TLS in front and keep the master key under your control.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../developers/">Developers</a>
+      <a href="../security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="../how-it-works/">How it works <span>03</span></a>
+    <a href="../developers/">Developers <span>04</span></a>
+    <a href="../security/">Security <span>05</span></a>
+    <a href="./">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Deploy</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Deploy</p>
+          <h1>Run it where <em>the data lives.</em></h1>
+          <p class="page-lede">Haven is one Go binary with an embedded console. There is no control plane, no external database and no vendor key escrow. The deployment is deliberately small enough to understand.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="#first-boot">Start with first boot <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../security/#limits">Read the limits</a>
+          </div>
+        </div>
+        <div class="page-hero-art">
+          <div class="hero-card">
+            <div class="hero-card-head"><span><i></i> deploy / v0.1</span><span>single node</span></div>
+            <div class="hero-card-body">
+              <div class="hero-token-table">
+                <div class="hero-token-row"><span>Artifact</span><code>one Go binary</code></div>
+                <div class="hero-token-row"><span>State</span><code>SQLite + local key</code></div>
+                <div class="hero-token-row"><span>Listen</span><code>:8080</code></div>
+                <div class="hero-token-row"><span>Health</span><code>/healthz</code></div>
+                <div class="hero-token-row"><span>Edge</span><code>your TLS proxy</code></div>
+                <div class="hero-token-row"><span>HA</span><code>not in v0.1</code></div>
+              </div>
+            </div>
+            <div class="hero-card-foot"><span>first boot initializes</span><strong>keep the key</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Three ways in</p>
+            <h2 class="h2" id="ways-title">Pick the smallest path that fits.</h2>
+            <p class="lede">All three paths create the same data directory: <code>haven.db</code>, <code>config.json</code> and <code>master.key</code>.</p>
+          </div>
+        </div>
+        <div class="info-grid reveal">
+          <article class="info-card">
+            <span class="mono">01 / Docker</span>
+            <h3>Compose, then logs.</h3>
+            <p>Copy the environment file, build the image and read the bootstrap token from the first-boot logs. The named volume holds the vault.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">02 / Binary</span>
+            <h3>Build once, copy one file.</h3>
+            <p><code>make build</code> produces <code>bin/haven</code>. Initialize a data directory, then run the same binary as the server.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">03 / Source</span>
+            <h3>Go run for a first look.</h3>
+            <p><code>make init</code> and <code>make run</code> are the shortest path to a local console. Use a real data directory before you keep anything.</p>
+          </article>
+        </div>
+        <p class="table-note">The container runs as an unprivileged user and initializes <code>/data</code> only when no vault exists.</p>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" id="first-boot" aria-labelledby="boot-title">
+      <div class="container split split-top">
+        <div class="split-copy reveal">
+          <p class="eyebrow">First boot</p>
+          <h2 class="h2" id="boot-title">Initialize once. Keep the key.</h2>
+          <p class="lede">Initialization creates the tenant, the default vault, an owner API key and a bootstrap token. The token is printed once; treat it as break-glass access.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Choose a data directory on encrypted, backed-up storage.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Set the organization and the country pack at initialization.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Store the bootstrap token and owner key in your secret manager.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Create scoped <code>hv_...</code> keys for applications; do not ship the bootstrap token.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Back up <code>master.key</code>. Without it, encrypted values cannot be revealed.</li>
+          </ul>
+        </div>
+        <div class="split-visual reveal">
+          <div class="terminal">
+            <div class="terminal-head"><i></i> first boot / docker</div>
+            <pre tabindex="0"><code><span class="prompt">$</span> cp .env.example .env
+<span class="prompt">$</span> docker compose up --build
+<span class="prompt">$</span> docker compose logs haven | grep -A3 "Bootstrap token"
+
+Haven initialized.
+  data dir:        /data
+  country:         AE
+  console token:   boot_...
+  API key:         hv_...
+
+<span class="comment"># keep the volume, not just the container</span></code></pre>
+          </div>
+          <div class="status-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="12" r="9"/><path d="M12 17h.01"/></svg>
+            <span>First boot is the only time the console token is printed. If you lose it, use an owner key or re-initialize a new vault.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tls-title">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">The edge</p>
+          <h2 class="h2" id="tls-title">TLS belongs in front.</h2>
+          <p class="lede">Haven does not terminate TLS. Run it behind a reverse proxy you already operate, bind the app to localhost or a private network, and do not publish <code>:8080</code> directly.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Terminate TLS at the proxy and forward to Haven over a private network.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Keep the console and API behind your normal access controls.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Set request and response timeouts that fit your gateway workload.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Monitor <code>/healthz</code> from inside the private network.</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="../security/">Security model <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="../products/audit.html">Audit chain</a>
+          </div>
+        </div>
+        <div class="split-visual reveal">
+          <div class="code-card">
+            <div class="code-head"><span><i></i> Caddyfile</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre tabindex="0"><code><span class="c-key">haven.example.com</span> {
+  encode zstd gzip
+  reverse_proxy <span class="c-str">127.0.0.1:8080</span>
+}</code></pre>
+          </div>
+          <div class="terminal" style="margin-top: 1rem;">
+            <div class="terminal-head"><i></i> health / local</div>
+            <pre tabindex="0"><code><span class="prompt">$</span> curl -fsS http://127.0.0.1:8080/healthz
+{"ok":true,"version":"0.1.0","uptime_seconds":42}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" id="runbook" aria-labelledby="runbook-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Runbook</p>
+            <h2 class="h2" id="runbook-title">The operational minimum.</h2>
+            <p class="lede">A short list you can actually rehearse before the vault holds something you care about.</p>
+          </div>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Task</th><th>Do this</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Health</td><td><code>GET /healthz</code></td><td>Confirms the process is up; it is not a deep readiness probe.</td></tr>
+              <tr><td>Backup</td><td>Snapshot or stop writes, then copy the data directory.</td><td>SQLite plus the master key is the recoverable unit.</td></tr>
+              <tr><td>Restore</td><td>Replace the directory, start Haven, run <code>haven doctor</code>.</td><td>Checks config, key, database and tenant count.</td></tr>
+              <tr><td>Upgrade</td><td>Back up, replace the binary or image, restart, check health and audit.</td><td>There is no HA rollback story in v0.1.</td></tr>
+              <tr><td>Keys</td><td>Use scoped <code>hv_...</code> keys; keep the bootstrap token offline.</td><td>Limits what a leaked application credential can do.</td></tr>
+              <tr><td>Audit</td><td><code>GET /v1/audit/verify</code> and periodic checkpoints.</td><td>Detects a broken chain; export evidence before you need it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Haven is a single-node v0.1 preview. Do not treat this runbook as a substitute for your own incident, backup and access-control procedures.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Start small</p>
+        <h2 class="h2" id="cta-title">One binary. <em>One boundary.</em></h2>
+        <p class="lede">Initialize a local vault, send one request and verify the audit event. Then decide whether the boundary fits your risk model.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="../developers/#quickstart">Run the quickstart <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../security/#limits">Read the limits</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · Single binary · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../developers/">Developers</a>
+          <a href="../security/">Security</a>
+          <a href="./">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="../security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
