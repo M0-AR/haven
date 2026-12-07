@@ -695,3 +695,83 @@
     });
   });
 })();
+
+/* Homepage jurisdiction preview: pack context and local policy clock. */
+(() => {
+  const root = document.querySelector("[data-jurisdiction-picker]");
+  if (!root) return;
+
+  const buttons = Array.from(root.querySelectorAll("[data-jurisdiction]"));
+  if (!buttons.length) return;
+
+  const fields = {
+    code: root.querySelector("[data-jur-code]"),
+    name: root.querySelector("[data-jur-name]"),
+    region: root.querySelector("[data-jur-region]"),
+    law: root.querySelector("[data-jur-law]"),
+    currency: root.querySelector("[data-jur-currency]"),
+    label: root.querySelector("[data-jur-label]"),
+    sample: root.querySelector("[data-jur-sample]"),
+    token: root.querySelector("[data-jur-token]"),
+    types: root.querySelector("[data-jur-types]"),
+    count: root.querySelector("[data-jur-count]"),
+    clock: root.querySelector("[data-jur-clock]"),
+    timezone: root.querySelector("[data-jur-tz]"),
+  };
+
+  let timezone = "Asia/Dubai";
+
+  const updateClock = () => {
+    if (!fields.clock) return;
+    try {
+      fields.clock.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: timezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      fields.clock.textContent = "--:--";
+    }
+  };
+
+  const select = (button) => {
+    if (!button) return;
+    buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    const data = button.dataset;
+    if (fields.code) fields.code.textContent = data.jurisdiction || "";
+    if (fields.name) fields.name.textContent = data.name || "";
+    if (fields.region) fields.region.textContent = data.region || "";
+    if (fields.law) fields.law.textContent = data.law || "";
+    if (fields.currency) fields.currency.textContent = data.currency || "";
+    if (fields.label) fields.label.textContent = data.label || "";
+    if (fields.sample) fields.sample.textContent = data.sample || "";
+    if (fields.token) fields.token.textContent = data.token || "";
+
+    const types = (data.types || "").split(",").map((type) => type.trim()).filter(Boolean);
+    if (fields.types) {
+      fields.types.replaceChildren(
+        ...types.map((type) => {
+          const chip = document.createElement("span");
+          chip.textContent = type;
+          return chip;
+        })
+      );
+    }
+    if (fields.count) {
+      fields.count.textContent = `${types.length} entity type${types.length === 1 ? "" : "s"}`;
+    }
+
+    timezone = data.timezone || "UTC";
+    if (fields.timezone) fields.timezone.textContent = timezone;
+    updateClock();
+  };
+
+  buttons.forEach((button) => {
+    button.type = "button";
+    button.addEventListener("click", () => select(button));
+  });
+
+  select(buttons[0]);
+  window.setInterval(updateClock, 30000);
+})();

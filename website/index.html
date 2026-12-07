@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haven — Keep the data. Use the model.</title>
-  <meta name="description" content="Haven is the data residency vault for AI. Tokenize names, IDs and account numbers before they leave the Gulf, then restore them only when policy says so.">
+  <meta name="description" content="Haven is the data residency vault for AI. Tokenize names, IDs and account numbers before they leave your jurisdiction, restore them only when policy allows, and keep a verifiable audit trail. 19 country packs, one self-hosted binary.">
   <meta name="theme-color" content="#08120e">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,11 +57,11 @@
       <div class="hero-arch" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow eyebrow-light"><span class="dot"></span> Data residency for AI · v0.1 preview</p>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Data residency for AI · v0.1 developer preview</p>
           <h1 class="hero-title" id="hero-title"><span>Keep the data.</span><span><em>Use the model.</em></span></h1>
-          <p class="hero-lede">Haven sits between your application and the model. It detects names, IDs and account numbers, swaps them for stable tokens, and keeps the plaintext encrypted in your jurisdiction.</p>
+          <p class="hero-lede">The model does not need to know who your customer is. Haven detects the person inside the prompt, swaps the details for stable tokens, and keeps the plaintext encrypted in your jurisdiction. Your team still gets the full answer.</p>
           <div class="hero-ctas">
-            <a class="btn btn-lime" href="developers/#quickstart">Start in 10 minutes <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-lime" href="developers/#quickstart">Run the 10-minute demo <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-outline-light" href="products/ai-gateway.html">See the gateway <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <p class="hero-live-link"><a href="#live">Or click through the live console <span aria-hidden="true">↓</span></a></p>
@@ -546,41 +546,55 @@
       <div class="container countries-grid">
         <div class="country-copy reveal">
           <p class="eyebrow">Country packs</p>
-          <h2 class="h2" id="countries-title">Built for the Gulf. Ready for 19 jurisdictions.</h2>
-          <p class="lede">Each pack carries the law summary, timezone, currency and entity types for that country. Office-hour policies follow the local clock.</p>
+          <h2 class="h2" id="countries-title">Pick a country. <em>The boundary changes.</em></h2>
+          <p class="lede">A pack is not a flag on a dropdown. It changes the identifiers Haven recognizes, the clock your policies run on, and the law summary attached to the decision.</p>
           <div class="country-number">19 <span>packs</span></div>
           <div class="btn-row">
-            <a class="btn btn-ink" href="countries/">Explore the packs <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ink" href="countries/">Explore all packs <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-outline-dark" href="how-it-works/#packs">How packs work</a>
           </div>
         </div>
-        <div class="pack-band reveal">
-          <div class="pack-band-head">
-            <strong>Included today</strong>
-            <span>5 regions · 19 packs</span>
+        <div class="pack-console reveal" data-jurisdiction-picker>
+          <div class="pack-console-head">
+            <span><i aria-hidden="true"></i> jurisdiction preview</span>
+            <span>policy clock · local</span>
           </div>
-          <div class="pack-rail">
-            <a class="pack-pill" href="countries/#AE"><b>AE</b> UAE</a>
-            <a class="pack-pill" href="countries/#SA"><b>SA</b> Saudi Arabia</a>
-            <a class="pack-pill" href="countries/#QA"><b>QA</b> Qatar</a>
-            <a class="pack-pill" href="countries/#EG"><b>EG</b> Egypt</a>
-            <a class="pack-pill" href="countries/#GB"><b>GB</b> United Kingdom</a>
-            <a class="pack-pill" href="countries/#DE"><b>DE</b> Germany</a>
-            <a class="pack-pill" href="countries/#FR"><b>FR</b> France</a>
-            <a class="pack-pill" href="countries/#IE"><b>IE</b> Ireland</a>
-            <a class="pack-pill" href="countries/#NL"><b>NL</b> Netherlands</a>
-            <a class="pack-pill" href="countries/#US"><b>US</b> United States</a>
-            <a class="pack-pill" href="countries/#CA"><b>CA</b> Canada</a>
-            <a class="pack-pill" href="countries/#BR"><b>BR</b> Brazil</a>
-            <a class="pack-pill" href="countries/#IN"><b>IN</b> India</a>
-            <a class="pack-pill" href="countries/#AU"><b>AU</b> Australia</a>
-            <a class="pack-pill" href="countries/#SG"><b>SG</b> Singapore</a>
-            <a class="pack-pill" href="countries/#NG"><b>NG</b> Nigeria</a>
-            <a class="pack-pill" href="countries/#KE"><b>KE</b> Kenya</a>
-            <a class="pack-pill" href="countries/#GH"><b>GH</b> Ghana</a>
-            <a class="pack-pill" href="countries/#ZA"><b>ZA</b> South Africa</a>
+          <div class="pack-picker" role="group" aria-label="Choose a featured country pack">
+            <button class="pack-choice" type="button" aria-pressed="true" data-jurisdiction="AE" data-name="United Arab Emirates" data-region="Middle East" data-law="UAE Personal Data Protection Law (Decree-Law 45 of 2021)" data-timezone="Asia/Dubai" data-currency="AED" data-label="Emirates ID" data-sample="784-1985-1234567-3" data-token="tok_emirates_id_d_91b4" data-types="emirates_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>AE</b> UAE</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="SA" data-name="Saudi Arabia" data-region="Middle East" data-law="Saudi Personal Data Protection Law (SDAIA)" data-timezone="Asia/Riyadh" data-currency="SAR" data-label="Saudi ID" data-sample="1023456789" data-token="tok_saudi_id_d_4e1a" data-types="saudi_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>SA</b> Saudi Arabia</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="QA" data-name="Qatar" data-region="Middle East" data-law="Qatar Personal Data Privacy Protection Law (Law 13 of 2016)" data-timezone="Asia/Qatar" data-currency="QAR" data-label="Qatar ID" data-sample="28563401234" data-token="tok_qatar_id_d_8b2c" data-types="qatar_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>QA</b> Qatar</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="GB" data-name="United Kingdom" data-region="Europe" data-law="UK GDPR and Data Protection Act 2018" data-timezone="Europe/London" data-currency="GBP" data-label="UK NINO" data-sample="QQ 12 34 56 C" data-token="tok_uk_nino_d_7d3f" data-types="uk_nino,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>GB</b> UK</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="DE" data-name="Germany" data-region="Europe" data-law="EU GDPR" data-timezone="Europe/Berlin" data-currency="EUR" data-label="IBAN" data-sample="DE89 3704 0044 0532 0130 00" data-token="tok_iban_d_2a9c" data-types="iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>DE</b> Germany</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="US" data-name="United States" data-region="Americas" data-law="State privacy laws and sector rules (HIPAA, GLBA, CCPA/CPRA)" data-timezone="America/New_York" data-currency="USD" data-label="US SSN" data-sample="900-12-3456" data-token="tok_us_ssn_d_5c7e" data-types="us_ssn,phone,email,name,address,credit_card,amount,date_of_birth"><b>US</b> US</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="IN" data-name="India" data-region="Asia Pacific" data-law="Digital Personal Data Protection Act 2023" data-timezone="Asia/Kolkata" data-currency="INR" data-label="Aadhaar" data-sample="2345 6789 0123" data-token="tok_aadhaar_d_6f2b" data-types="aadhaar,phone,email,name,address,credit_card,amount,date_of_birth"><b>IN</b> India</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="BR" data-name="Brazil" data-region="Americas" data-law="Lei Geral de Proteção de Dados (LGPD)" data-timezone="America/Sao_Paulo" data-currency="BRL" data-label="CPF" data-sample="123.456.789-09" data-token="tok_cpf_d_3e8d" data-types="cpf,phone,email,name,address,credit_card,amount,date_of_birth"><b>BR</b> Brazil</button>
           </div>
-          <p class="pack-band-note">Legal mappings are summaries, not legal advice.</p>
+          <div class="pack-readout" aria-live="polite">
+            <div class="pack-readout-main">
+              <div class="pack-readout-top"><span class="pack-readout-code" data-jur-code>AE</span><span class="mono" data-jur-region>Middle East</span></div>
+              <h3 data-jur-name>United Arab Emirates</h3>
+              <dl class="pack-facts">
+                <div><dt>Law summary</dt><dd data-jur-law>UAE Personal Data Protection Law (Decree-Law 45 of 2021)</dd></div>
+                <div><dt>Currency</dt><dd data-jur-currency>AED</dd></div>
+              </dl>
+            </div>
+            <div class="pack-clock">
+              <span class="mono">local policy clock</span>
+              <strong data-jur-clock>--:--</strong>
+              <span class="mono" data-jur-tz>Asia/Dubai</span>
+            </div>
+            <div class="pack-sample">
+              <span class="mono">local identifier</span>
+              <div class="pack-sample-row"><span data-jur-label>Emirates ID</span><code data-jur-sample>784-1985-1234567-3</code></div>
+              <div class="pack-sample-row pack-sample-token"><span>what leaves</span><code data-jur-token>tok_emirates_id_d_91b4</code></div>
+              <p>Illustrative value. Production packs validate issuer check digits.</p>
+            </div>
+            <div class="pack-types" data-jur-types><span>emirates_id</span><span>iban</span><span>phone</span><span>email</span><span>name</span><span>address</span><span>credit_card</span><span>amount</span><span>date_of_birth</span></div>
+          </div>
+          <div class="pack-console-foot">
+            <span data-jur-count>9 entity types</span>
+            <a href="countries/">All 19 packs <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -718,6 +732,101 @@ reply = client.chat.completions.create(
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg> hash 0x7f3a…c19e</span>
             <span>checkpoint signed 14:32 GST</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Who it is for</p>
+            <h2 class="h2" id="audience-title">For the team that has to say <em>yes.</em></h2>
+            <p class="lede">The customer record has an owner. The AI roadmap has an owner. The security review has an owner. Haven is for the people who have to make all three work without pretending the data is somewhere else.</p>
+          </div>
+        </div>
+        <div class="audience-grid reveal">
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">01 / Support</span><span class="chip chip-live"><i></i> Ticket flow</span></div>
+            <h3>A customer pastes an IBAN. The agent needs four digits.</h3>
+            <p>Tokenize the ticket before it reaches the copilot. Let the agent reveal the last four under a purpose-bound policy, and leave the model with a reference it cannot reverse.</p>
+            <div class="audience-flow">
+              <div><span>ticket → model</span><b>tok_iban_d_44a0</b></div>
+              <div><span>agent reveal</span><b>•••• 0123 · audited</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">02 / AI product</span><span class="chip chip-live"><i></i> Gateway</span></div>
+            <h3>Ship the copilot without shipping the customer.</h3>
+            <p>Keep your OpenAI SDK and change the base URL. Prompts leave with stable tokens; responses come back whole. Streaming is buffered in v0.1, and we say that before you build around it.</p>
+            <div class="audience-flow">
+              <div><span>prompt out</span><b>tokenized</b></div>
+              <div><span>answer back</span><b>restored · policy checked</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">03 / Financial crime</span><span class="chip chip-live"><i></i> Batch</span></div>
+            <h3>A dispute needs a name. Analytics does not.</h3>
+            <p>Redact log batches before they reach a SIEM or warehouse. Keep equality lookup with a blind index when the investigation needs to join records without decrypting the vault.</p>
+            <div class="audience-flow">
+              <div><span>SIEM batch</span><b>redacted</b></div>
+              <div><span>vault lookup</span><b>blind index · in-region</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">04 / Security review</span><span class="chip chip-live"><i></i> Evidence</span></div>
+            <h3>“Who saw what, why, and from where?”</h3>
+            <p>Show a hash-chained record and a signed checkpoint, not a screenshot. Denials are evidence too. The honest limit: host access is still powerful, so protect the database and the master key.</p>
+            <div class="audience-flow">
+              <div><span>reveal request</span><b>role · purpose · network</b></div>
+              <div><span>decision</span><b>allowed or denied · chained</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="review" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-copy reveal">
+          <p class="eyebrow">Before you install</p>
+          <h2 class="h2" id="faq-title">The questions your security review will ask.</h2>
+          <p class="lede">Short answers, including the ones that make Haven look smaller than the competition. If a limit changes your deployment plan, it should change it now.</p>
+          <p class="faq-note">The full threat model and the honest v0.1 limits are in <a href="security/">Security &amp; limits</a>. The license is in the <a href="https://github.com/M0-AR/haven/blob/main/LICENSE">repository</a>.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary><span>Is Haven open source?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Haven is proprietary software. The source is published so you can inspect it, and the license permits local, non-production evaluation only. Production use, modification, redistribution or hosting it as a service requires a separate commercial license.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Where does the plaintext live?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>In the SQLite database on the host you run. Values are encrypted with AES-256-GCM; the master key is a file on disk by default. There is no Haven cloud that receives your plaintext.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can Haven read my data?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes, at the boundary. Haven must handle plaintext to detect, tokenize and reveal values, so it is not end-to-end encrypted against the operator. The protection is that reveals are deny-by-default, policy-checked and audited. The limit is that host-level access is still powerful.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does it replace my DLP or data warehouse?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Haven is a checkpoint at specific exits: prompts, log batches and API calls. It does not tail your warehouse, inspect files or proxy arbitrary HTTP in v0.1. Keep your DLP and network controls; use Haven where text leaves with identifiers attached.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What happens when the model or detector fails?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Detection and redaction errors reject the request rather than forwarding raw content upstream. Model timeouts return an error. The gateway fails closed. AI streaming is buffered in v0.1, so the full upstream response arrives before Haven synthesizes the stream.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I keep my OpenAI SDK?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes. Point an OpenAI-compatible client at Haven's base URL and keep your message format. If you bring an Anthropic key instead, Haven translates the request to the Messages API. The API surface and limits are documented in <a href="products/ai-gateway.html">the gateway page</a>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Is it production-ready?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. v0.1 is a developer preview. There is no built-in TLS, no key rotation or KMS/HSM, and no Postgres or high availability. SQLite is single-node. It is not certified against any compliance framework. Read the <a href="security/#limits">limits table</a> before using real data.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What about Arabic?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Arabic name patterns, Gulf national IDs and bilingual address cues are built into detection. Arabic-Indic digits are not normalized in v0.1, and the console is English. The part that matters at the boundary — recognizing the customer — works in Arabic today.</p></div>
+          </details>
         </div>
       </div>
     </section>
