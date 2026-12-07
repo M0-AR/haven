@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haven — Keep the data. Use the model.</title>
+  <meta name="description" content="Haven is the data residency vault for AI. Tokenize names, IDs and account numbers before they leave your jurisdiction, restore them only when policy allows, and keep a verifiable audit trail. 19 country packs, one self-hosted binary.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="products/">Product</a>
+      <a href="countries/">Countries</a>
+      <a href="how-it-works/">How it works</a>
+      <a href="developers/">Developers</a>
+      <a href="security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="products/">Product <span>01</span></a>
+    <a href="countries/">Countries <span>02</span></a>
+    <a href="how-it-works/">How it works <span>03</span></a>
+    <a href="developers/">Developers <span>04</span></a>
+    <a href="security/">Security <span>05</span></a>
+    <a href="deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-arch" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Data residency for AI · v0.1 developer preview</p>
+          <h1 class="hero-title" id="hero-title"><span>Keep the data.</span><span><em>Use the model.</em></span></h1>
+          <p class="hero-lede">The model does not need to know who your customer is. Haven detects the person inside the prompt, swaps the details for stable tokens, and keeps the plaintext encrypted in your jurisdiction. Your team still gets the full answer.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-lime" href="developers/#quickstart">Run the 10-minute demo <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="products/ai-gateway.html">See the gateway <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-live-link"><a href="#live">Or click through the live console <span aria-hidden="true">↓</span></a></p>
+          <div class="hero-stats" aria-label="Haven at a glance">
+            <div class="hero-stat"><strong>19</strong><span>Country packs</span></div>
+            <div class="hero-stat"><strong>16</strong><span>Entity types</span></div>
+            <div class="hero-stat"><strong>AES-256</strong><span>Encryption at rest</span></div>
+            <div class="hero-stat"><strong>1</strong><span>Self-hosted binary</span></div>
+          </div>
+          <p class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Single binary · SQLite · OpenAI-compatible
+          </p>
+        </div>
+        <div class="hero-visual">
+          <div class="demo" data-hero-demo>
+            <div class="demo-top">
+              <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="demo-cell">Dubai cell · AE</span>
+              <span class="demo-live">preview</span>
+            </div>
+            <div class="demo-tabs" role="tablist" aria-label="Gateway preview">
+              <button type="button" role="tab" data-demo-view="provider" aria-selected="true">Provider view</button>
+              <button type="button" role="tab" data-demo-view="customer" aria-selected="false">Your team</button>
+            </div>
+            <div class="demo-body" aria-live="polite">
+              <span class="demo-label">Prompt · outbound</span>
+              <div class="demo-message" data-demo-panel="provider">
+                <p>Summarize ticket #8842 for <span class="token">tok_name_d_8f2a</span>. Contact <span class="token">tok_email_d_7f3k</span> or <span class="token">tok_phone_d_2c9e</span>. Emirates ID <span class="token">tok_emirates_id_d_91b4</span>. IBAN <span class="token">tok_iban_d_44a0</span>.</p>
+              </div>
+              <div class="demo-message" data-demo-panel="customer" hidden>
+                <p>Summarize ticket #8842 for <span class="value">Sara Al Mansoori</span>. Contact <span class="value">sara@example.ae</span> or <span class="value">+971 50 123 4567</span>. Emirates ID <span class="value">784-1985-1234567-3</span>. IBAN <span class="value">AE07 0331 2345 6789 0123 456</span>.</p>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span><strong>5</strong> entities protected</span>
+              <span class="demo-audit">audit · <code>0x7f3a…c19e</code></span>
+            </div>
+            <div class="demo-policy" data-demo-policy hidden>
+              <span aria-hidden="true">✓</span> Reveal allowed · <code>support</code> · purpose <code>ticket_8842</code> · partial mask
+            </div>
+          </div>
+          <p class="demo-caption">Static preview. Production decisions are policy-checked and audited.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark live-section" id="live" aria-labelledby="live-title" data-live>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow eyebrow-light"><span class="dot"></span> Live, not a mockup</p>
+            <h2 class="h2" id="live-title">Click the product. <em>It answers.</em></h2>
+          </div>
+          <div>
+            <p class="lede">This is the real console, running on seeded data in your browser. Change tabs, open the sidebar, run a detection, create a policy, verify the audit chain. No signup, no server, no screenshots pretending to be software.</p>
+            <span class="live-pulse"><i aria-hidden="true"></i> interactive · seeded data</span>
+          </div>
+        </div>
+        <div class="live-shell reveal">
+          <div class="live-tabs" role="tablist" aria-label="Haven console views">
+          <button type="button" role="tab" id="live-tab-overview" aria-controls="live-panel-overview" aria-selected="true" tabindex="0" data-live-tab="overview">Overview</button>
+          <button type="button" role="tab" id="live-tab-playground" aria-controls="live-panel-playground" aria-selected="false" tabindex="-1" data-live-tab="playground">Playground</button>
+          <button type="button" role="tab" id="live-tab-policies" aria-controls="live-panel-policies" aria-selected="false" tabindex="-1" data-live-tab="policies">Policies</button>
+          <button type="button" role="tab" id="live-tab-audit" aria-controls="live-panel-audit" aria-selected="false" tabindex="-1" data-live-tab="audit">Audit</button>
+          <button type="button" role="tab" id="live-tab-residency" aria-controls="live-panel-residency" aria-selected="false" tabindex="-1" data-live-tab="residency">Residency</button>
+          <button type="button" role="tab" id="live-tab-values" aria-controls="live-panel-values" aria-selected="false" tabindex="-1" data-live-tab="values">Values</button>
+          </div>
+          <div class="live-panels">
+        <section role="tabpanel" id="live-panel-overview" aria-labelledby="live-tab-overview" tabindex="0" data-live-panel="overview" class="live-panel">
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/overview</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/overview.webp" alt="Haven console overview with protected values, reveal decisions and audit integrity" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Overview interactive demo" data-src="live/console.html#overview" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Overview.</strong> The whole vault at a glance: protected values, reveal decisions, policy count, and a live audit-integrity check. Hover the chart.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#overview" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+        <section role="tabpanel" id="live-panel-playground" aria-labelledby="live-tab-playground" tabindex="0" data-live-panel="playground" class="live-panel" hidden>
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/playground</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/playground.webp" alt="Haven console playground with detection, tokenization and the AI gateway" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Playground interactive demo" data-src="live/console.html#playground" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Playground.</strong> Paste a support ticket, run detection, tokenize the text, and send it through the gateway. The provider never sees the raw value.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#playground" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+        <section role="tabpanel" id="live-panel-policies" aria-labelledby="live-tab-policies" tabindex="0" data-live-panel="policies" class="live-panel" hidden>
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/policies</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/policies.webp" alt="Haven console policy editor with allow and deny rules" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Policies interactive demo" data-src="live/console.html#policies" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Policies.</strong> Create an allow or deny rule and watch it apply immediately. Deny always wins; reveals are denied by default.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#policies" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+        <section role="tabpanel" id="live-panel-audit" aria-labelledby="live-tab-audit" tabindex="0" data-live-panel="audit" class="live-panel" hidden>
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/audit</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/audit.webp" alt="Haven console audit log with hash chain and signed checkpoints" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Audit interactive demo" data-src="live/console.html#audit" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Audit.</strong> Every action is hash-chained. Verify the chain, mint a signed checkpoint, or download the evidence export.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#audit" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+        <section role="tabpanel" id="live-panel-residency" aria-labelledby="live-tab-residency" tabindex="0" data-live-panel="residency" class="live-panel" hidden>
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/residency</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/residency.webp" alt="Haven console residency view with country pack and data flows" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Residency interactive demo" data-src="live/console.html#residency" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Residency.</strong> The active pack, its law, timezone, currency, and the egress flows the vault knows about.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#residency" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+        <section role="tabpanel" id="live-panel-values" aria-labelledby="live-tab-values" tabindex="0" data-live-panel="values" class="live-panel" hidden>
+          <div class="live-frame">
+            <div class="live-chrome" aria-hidden="true">
+              <span class="live-dots"><i></i><i></i><i></i></span>
+              <span class="live-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-live-url>app.haven.local/values</span></span>
+              <span class="live-badge">demo</span>
+            </div>
+            <div class="live-viewport" data-live-viewport>
+              <img class="live-poster" src="assets/live/values.webp" alt="Haven console protected values ledger with tokens and masked forms" width="1280" height="800" loading="lazy" decoding="async">
+              <div class="live-loading" hidden><span class="live-spinner" aria-hidden="true"></span> Loading the interactive console…</div>
+              <iframe class="live-iframe" title="Haven console Values interactive demo" data-src="live/console.html#values" hidden></iframe>
+              <button class="live-launch" type="button" data-live-launch>Launch interactive demo</button>
+            </div>
+          </div>
+          <div class="live-meta">
+            <p><strong>Values.</strong> The protected-value ledger: tokens, masked forms, subject references, and the actions policy allows.</p>
+            <div class="live-links"><a class="text-link" href="live/console.html#values" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">→</span></a></div>
+          </div>
+        </section>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-live-status></p>
+          <div class="live-foot">
+            <p>Nothing you click leaves this page. The console is a static demo with seeded data.</p>
+            <a class="btn btn-outline-light btn-sm" href="live/">Browse all demo pages <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <noscript><p class="live-noscript">JavaScript is off, so the embedded console cannot start. <a class="text-link" href="live/console.html">Open the console demo directly</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="leak-title">
+      <div class="container leak-grid">
+        <div class="reveal">
+          <p class="eyebrow">The leak</p>
+          <h2 class="leak-title" id="leak-title">The database was <em>never</em> the leak.</h2>
+          <p class="lede leak-copy">Your data leaves through the workflows you added to move faster. Prompts, logs and support tools are the exits nobody put on the architecture diagram.</p>
+          <p class="leak-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Haven puts a checkpoint at those exits, not another database to migrate.
+          </p>
+        </div>
+        <div class="exit-list reveal">
+          <article class="exit-item">
+            <span class="exit-num">01</span>
+            <div>
+              <h3>Prompts</h3>
+              <p>A support summary pastes a customer's email into a model. The prompt is now the export.</p>
+              <span class="exit-line"><span>sara@example.ae</span> <span aria-hidden="true">→</span> <b>tok_email_d_7f3k</b></span>
+            </div>
+          </article>
+          <article class="exit-item">
+            <span class="exit-num">02</span>
+            <div>
+              <h3>Logs</h3>
+              <p>An observability pipeline ships raw identifiers to a SIEM in another region.</p>
+              <span class="exit-line"><span>+971 50 123 4567</span> <span aria-hidden="true">→</span> <b>tok_phone_d_2c9e</b></span>
+            </div>
+          </article>
+          <article class="exit-item">
+            <span class="exit-num">03</span>
+            <div>
+              <h3>Tools</h3>
+              <p>A ticket, CSV or connector forwards the record your policy was meant to protect.</p>
+              <span class="exit-line"><span>784-1985-1234567-3</span> <span aria-hidden="true">→</span> <b>tok_emirates_id_d_91b4</b></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="checkpoint-title">
+      <div class="container">
+        <div class="flow-panel reveal">
+          <div class="flow-copy">
+            <p class="eyebrow eyebrow-light">The checkpoint</p>
+            <h2 class="h2" id="checkpoint-title">One stop before egress.</h2>
+            <p class="lede">Haven sits in the request path. Detect, tokenize, enforce policy and write evidence — before anything leaves.</p>
+            <div class="flow-badges">
+              <span class="chip chip-dark"><i></i> Fail closed</span>
+              <span class="chip chip-dark"><i></i> OpenAI-compatible</span>
+              <span class="chip chip-dark"><i></i> Audited by default</span>
+            </div>
+          </div>
+          <div class="flow-diagram" role="img" aria-label="Your application sends raw values to Haven. Haven detects, tokenizes, enforces policy and writes audit evidence. Only tokens go to the model, SIEM or tool. Encrypted values stay in the in-region vault.">
+            <div class="flow-node"><strong>Your app</strong><small>raw values</small></div>
+            <div class="flow-link"><span>plaintext</span></div>
+            <div class="flow-node flow-node-core"><strong>Haven</strong><small>detect · tokenize<br>policy · audit</small></div>
+            <div class="flow-link"><span>tokens only</span></div>
+            <div class="flow-node"><strong>Model / SIEM</strong><small>sees references</small></div>
+            <div class="flow-vault">Encrypted values stay in-region</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">How it works</p>
+            <h2 class="h2" id="steps-title">From raw value to <em>proof.</em></h2>
+            <p class="lede">No migration. No sidecar. Haven makes the decision inline and keeps the receipt.</p>
+          </div>
+          <a class="text-link" href="how-it-works/">Read the request path <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="steps reveal">
+          <article class="step">
+            <span class="step-num">01 / DETECT</span>
+            <h3>Find the sensitive value.</h3>
+            <p>Country-aware patterns for emails, phones, cards, IBANs, national IDs, names, addresses and dates of birth. Arabic name patterns are built in.</p>
+            <div class="step-code">784-1985-… <b>· emirates_id</b></div>
+          </article>
+          <article class="step">
+            <span class="step-num">02 / TOKENIZE</span>
+            <h3>Swap it for a reference.</h3>
+            <p>Deterministic tokens per tenant, vault, field and value. A blind index allows equality lookup without decrypting anything.</p>
+            <div class="step-code">tok_emirates_id_d_<b>91b4</b></div>
+          </article>
+          <article class="step">
+            <span class="step-num">03 / GOVERN</span>
+            <h3>Decide who gets what.</h3>
+            <p>Deny-overrides. Role, purpose, field, network, office hours and hourly rate are checked before a reveal.</p>
+            <div class="step-code">allow · support · <b>partial mask</b></div>
+          </article>
+          <article class="step">
+            <span class="step-num">04 / PROVE</span>
+            <h3>Keep the evidence.</h3>
+            <p>Every decision is hash-chained. HMAC-signed checkpoints prove the chain at a point in time.</p>
+            <div class="step-code">hash <b>0x7f3a…</b> · verified</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark boundary-section" id="boundary" aria-labelledby="boundary-title">
+      <div class="container boundary-grid">
+        <div class="boundary-copy reveal">
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> The boundary, in motion</p>
+          <h2 class="h2" id="boundary-title">Raw data stops here. <em>Tokens go through.</em></h2>
+          <p class="lede">A live 3D metaphor for the request path. Send a record and watch the vault detect, tokenize or block it before anything reaches the model.</p>
+          <ul class="boundary-points">
+            <li><span>01</span> Detect the value in country context.</li>
+            <li><span>02</span> Replace it with a stable token.</li>
+            <li><span>03</span> Apply policy to every reveal.</li>
+            <li><span>04</span> Hash-chain the decision.</li>
+          </ul>
+          <div class="boundary-actions">
+            <button class="btn btn-lime" type="button" data-boundary-send="customer">Send a customer record</button>
+            <button class="btn btn-outline-light" type="button" data-boundary-send="salary">Send a salary record</button>
+          </div>
+          <p class="boundary-status" role="status" aria-live="polite" data-boundary-status>Ready. Send a record to watch the boundary work.</p>
+          <div class="boundary-counters" aria-label="Boundary counters">
+            <span><strong data-boundary-tokenized>0</strong> tokenized</span>
+            <span><strong data-boundary-crossed>0</strong> tokens crossed</span>
+            <span><strong data-boundary-blocked>0</strong> blocked</span>
+          </div>
+        </div>
+        <div class="boundary-stage reveal" data-boundary-stage>
+          <canvas class="boundary-canvas" data-boundary-canvas aria-hidden="true"></canvas>
+          <div class="boundary-fallback" data-boundary-fallback aria-hidden="true">
+            <svg viewBox="0 0 640 460" role="presentation" focusable="false">
+              <defs>
+                <radialGradient id="bf-raw"><stop offset="0" stop-color="#ff9b82"/><stop offset="1" stop-color="#c26342" stop-opacity="0"/></radialGradient>
+                <radialGradient id="bf-token"><stop offset="0" stop-color="#eaffb0"/><stop offset="1" stop-color="#dcff8c" stop-opacity="0"/></radialGradient>
+                <linearGradient id="bf-membrane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff8c" stop-opacity="0"/><stop offset=".5" stop-color="#dcff8c" stop-opacity=".55"/><stop offset="1" stop-color="#dcff8c" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g stroke="#1d2a37" stroke-width="1" opacity=".45">
+                <path d="M0 90h640M0 160h640M0 230h640M0 300h640M0 370h640"/>
+                <path d="M90 40v380M180 40v380M270 40v380M360 40v380M450 40v380M540 40v380"/>
+              </g>
+              <rect x="316" y="34" width="8" height="392" rx="4" fill="url(#bf-membrane)"/>
+              <g fill="url(#bf-raw)">
+                <circle cx="118" cy="142" r="18"/><circle cx="188" cy="264" r="14"/><circle cx="238" cy="186" r="12"/><circle cx="152" cy="334" r="15"/>
+              </g>
+              <g fill="url(#bf-token)">
+                <circle cx="392" cy="122" r="16"/><circle cx="458" cy="206" r="13"/><circle cx="512" cy="296" r="17"/><circle cx="424" cy="352" r="11"/>
+              </g>
+              <g fill="#dcff8c" opacity=".8">
+                <circle cx="392" cy="122" r="3"/><circle cx="458" cy="206" r="2.5"/><circle cx="512" cy="296" r="3"/><circle cx="424" cy="352" r="2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="boundary-badge">live 3D</span>
+          <span class="boundary-label boundary-label-vault">vault</span>
+          <span class="boundary-label boundary-label-model">model</span>
+          <span class="boundary-label boundary-label-policy">policy</span>
+          <div class="boundary-legend" aria-hidden="true">
+            <span><i class="raw"></i> raw</span>
+            <span><i class="token"></i> token</span>
+            <span><i class="blocked"></i> blocked</span>
+          </div>
+          <p class="boundary-caption">A live metaphor. Not a recording.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Products</p>
+            <h2 class="h2" id="products-title">One vault. <em>Every exit.</em></h2>
+            <p class="lede">Six focused controls for the places data actually leaves. The rest is on the roadmap, not on a slide.</p>
+          </div>
+          <a class="btn btn-outline-dark btn-sm" href="products/">All products <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="bento reveal">
+          <article class="bento-card bento-ai">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+              <span class="chip chip-dark"><i></i> Available in v0.1</span>
+            </div>
+            <h3>Prompts go out. Identities stay in.</h3>
+            <p>An OpenAI-compatible gateway tokenizes prompts before egress and restores values in the response. Anthropic translation is built in.</p>
+            <div class="bento-code">POST <b>/v1/chat/completions</b><br>model sees <b>tok_email_d_7f3k</b></div>
+            <a class="text-link" href="products/ai-gateway.html">Explore the gateway <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="bento-card bento-vault">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V6.5M12 17.5v-2.3"/></svg></span>
+              <span class="chip chip-live"><i></i> Vault</span>
+            </div>
+            <h3>Stable tokens. Blind lookup.</h3>
+            <p>Values are encrypted with AES-256-GCM. The same input maps to the same token; equality lookup never needs plaintext.</p>
+            <a class="text-link" href="products/vault.html">Explore the vault <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="bento-card bento-policy">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="chip chip-live"><i></i> Policies</span>
+            </div>
+            <h3>Deny by default. Prove every allow.</h3>
+            <p>Reveals are a separate, rate-limited action. Role, purpose, mask, time window and network all have to line up.</p>
+            <a class="text-link" href="products/vault.html#policies">See policy decisions <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="bento-card bento-log">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+              <span class="chip chip-live"><i></i> Logs</span>
+            </div>
+            <h3>Ship the signal. Keep the identifiers.</h3>
+            <p>Redact a batch of log lines before they reach a SIEM or an AI pipeline.</p>
+            <div class="mini-compare"><div>user=sara@example.ae</div><div>user=tok_email_d_7f3k</div></div>
+          </article>
+          <article class="bento-card bento-audit">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 14.5 14.5 9.5"/><path d="M7.5 17.5l-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0"/><path d="M16.5 6.5l1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/></svg></span>
+              <span class="chip chip-live"><i></i> Audit</span>
+            </div>
+            <h3>A chain you can verify offline.</h3>
+            <p>Hash-chained events and HMAC-signed checkpoints, not a dashboard screenshot.</p>
+            <div class="mini-chain"><span><b>seq 0042</b><span>reveal</span></span><span><b>hash 0x7f3a</b><span>verified</span></span></div>
+          </article>
+          <article class="bento-card bento-dsr">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+              <span class="chip chip-live"><i></i> DSR</span>
+            </div>
+            <h3>Export and erase, as primitives.</h3>
+            <p>Subject access and erasure are API calls, not a six-week consulting engagement.</p>
+            <a class="text-link" href="products/vault.html#dsr">See DSR <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="roadmap-strip reveal">
+          <p><strong>Next, not now:</strong> HTTP proxy · file redaction · vendor connectors · KMS/HSM</p>
+          <div class="roadmap-items">
+            <span class="chip chip-next"><i></i> Roadmap</span>
+            <a class="text-link" href="how-it-works/#roadmap">A smaller surface, on purpose <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="playground-title">
+      <div class="container playground-grid">
+        <div class="playground-copy reveal">
+          <p class="eyebrow">Try it</p>
+          <h2 class="h2" id="playground-title">Paste a line. See what would leave.</h2>
+          <p class="lede">A browser preview of Haven's detector. The real engine adds validators, confidence scores and 19 country packs.</p>
+          <ul class="playground-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Runs locally. Nothing is sent to a server.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Tokens are illustrative and generated in your browser.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>The production engine validates check digits and pack formats.</span></li>
+          </ul>
+        </div>
+        <div class="playground reveal" data-playground>
+          <div class="playground-head">
+            <span>haven / detect-preview</span>
+            <strong>browser only</strong>
+          </div>
+          <div class="playground-body">
+            <div>
+              <label for="playground-input">Input</label>
+              <textarea id="playground-input" data-playground-input spellcheck="false" placeholder="Paste a support ticket, log line or Arabic message…">Customer Sara Al Mansoori (sara@example.ae, +971 50 123 4567) opened ticket #8842. Emirates ID 784-1985-1234567-3. IBAN AE07 0331 2345 6789 0123 456.</textarea>
+            </div>
+            <div class="playground-samples" aria-label="Sample inputs">
+              <button class="sample-btn" type="button" data-sample="ticket">Support ticket</button>
+              <button class="sample-btn" type="button" data-sample="arabic">Arabic message</button>
+              <button class="sample-btn" type="button" data-sample="logs">Log lines</button>
+            </div>
+            <div>
+              <span class="demo-label">What the provider sees</span>
+              <div class="playground-output" data-playground-output aria-live="polite">Enable JavaScript to run the browser preview.</div>
+            </div>
+          </div>
+          <div class="playground-status" aria-live="polite">
+            <span><strong data-playground-count>0</strong> entities protected</span>
+            <span data-playground-types>Waiting for input</span>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <p class="playground-note">Illustrative only. Haven's production detector also validates Emirates IDs, Saudi IDs, CPFs, Aadhaar numbers, IBANs and card numbers with check digits.</p>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="countries-title">
+      <div class="container countries-grid">
+        <div class="country-copy reveal">
+          <p class="eyebrow">Country packs</p>
+          <h2 class="h2" id="countries-title">Pick a country. <em>The boundary changes.</em></h2>
+          <p class="lede">A pack is not a flag on a dropdown. It changes the identifiers Haven recognizes, the clock your policies run on, and the law summary attached to the decision.</p>
+          <div class="country-number">19 <span>packs</span></div>
+          <div class="btn-row">
+            <a class="btn btn-ink" href="countries/">Explore all packs <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="how-it-works/#packs">How packs work</a>
+          </div>
+        </div>
+        <div class="pack-console reveal" data-jurisdiction-picker>
+          <div class="pack-console-head">
+            <span><i aria-hidden="true"></i> jurisdiction preview</span>
+            <span>policy clock · local</span>
+          </div>
+          <div class="pack-picker" role="group" aria-label="Choose a featured country pack">
+            <button class="pack-choice" type="button" aria-pressed="true" data-jurisdiction="AE" data-name="United Arab Emirates" data-region="Middle East" data-law="UAE Personal Data Protection Law (Decree-Law 45 of 2021)" data-timezone="Asia/Dubai" data-currency="AED" data-label="Emirates ID" data-sample="784-1985-1234567-3" data-token="tok_emirates_id_d_91b4" data-types="emirates_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>AE</b> UAE</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="SA" data-name="Saudi Arabia" data-region="Middle East" data-law="Saudi Personal Data Protection Law (SDAIA)" data-timezone="Asia/Riyadh" data-currency="SAR" data-label="Saudi ID" data-sample="1023456789" data-token="tok_saudi_id_d_4e1a" data-types="saudi_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>SA</b> Saudi Arabia</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="QA" data-name="Qatar" data-region="Middle East" data-law="Qatar Personal Data Privacy Protection Law (Law 13 of 2016)" data-timezone="Asia/Qatar" data-currency="QAR" data-label="Qatar ID" data-sample="28563401234" data-token="tok_qatar_id_d_8b2c" data-types="qatar_id,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>QA</b> Qatar</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="GB" data-name="United Kingdom" data-region="Europe" data-law="UK GDPR and Data Protection Act 2018" data-timezone="Europe/London" data-currency="GBP" data-label="UK NINO" data-sample="QQ 12 34 56 C" data-token="tok_uk_nino_d_7d3f" data-types="uk_nino,iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>GB</b> UK</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="DE" data-name="Germany" data-region="Europe" data-law="EU GDPR" data-timezone="Europe/Berlin" data-currency="EUR" data-label="IBAN" data-sample="DE89 3704 0044 0532 0130 00" data-token="tok_iban_d_2a9c" data-types="iban,phone,email,name,address,credit_card,amount,date_of_birth"><b>DE</b> Germany</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="US" data-name="United States" data-region="Americas" data-law="State privacy laws and sector rules (HIPAA, GLBA, CCPA/CPRA)" data-timezone="America/New_York" data-currency="USD" data-label="US SSN" data-sample="900-12-3456" data-token="tok_us_ssn_d_5c7e" data-types="us_ssn,phone,email,name,address,credit_card,amount,date_of_birth"><b>US</b> US</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="IN" data-name="India" data-region="Asia Pacific" data-law="Digital Personal Data Protection Act 2023" data-timezone="Asia/Kolkata" data-currency="INR" data-label="Aadhaar" data-sample="2345 6789 0123" data-token="tok_aadhaar_d_6f2b" data-types="aadhaar,phone,email,name,address,credit_card,amount,date_of_birth"><b>IN</b> India</button>
+            <button class="pack-choice" type="button" aria-pressed="false" data-jurisdiction="BR" data-name="Brazil" data-region="Americas" data-law="Lei Geral de Proteção de Dados (LGPD)" data-timezone="America/Sao_Paulo" data-currency="BRL" data-label="CPF" data-sample="123.456.789-09" data-token="tok_cpf_d_3e8d" data-types="cpf,phone,email,name,address,credit_card,amount,date_of_birth"><b>BR</b> Brazil</button>
+          </div>
+          <div class="pack-readout" aria-live="polite">
+            <div class="pack-readout-main">
+              <div class="pack-readout-top"><span class="pack-readout-code" data-jur-code>AE</span><span class="mono" data-jur-region>Middle East</span></div>
+              <h3 data-jur-name>United Arab Emirates</h3>
+              <dl class="pack-facts">
+                <div><dt>Law summary</dt><dd data-jur-law>UAE Personal Data Protection Law (Decree-Law 45 of 2021)</dd></div>
+                <div><dt>Currency</dt><dd data-jur-currency>AED</dd></div>
+              </dl>
+            </div>
+            <div class="pack-clock">
+              <span class="mono">local policy clock</span>
+              <strong data-jur-clock>--:--</strong>
+              <span class="mono" data-jur-tz>Asia/Dubai</span>
+            </div>
+            <div class="pack-sample">
+              <span class="mono">local identifier</span>
+              <div class="pack-sample-row"><span data-jur-label>Emirates ID</span><code data-jur-sample>784-1985-1234567-3</code></div>
+              <div class="pack-sample-row pack-sample-token"><span>what leaves</span><code data-jur-token>tok_emirates_id_d_91b4</code></div>
+              <p>Illustrative value. Production packs validate issuer check digits.</p>
+            </div>
+            <div class="pack-types" data-jur-types><span>emirates_id</span><span>iban</span><span>phone</span><span>email</span><span>name</span><span>address</span><span>credit_card</span><span>amount</span><span>date_of_birth</span></div>
+          </div>
+          <div class="pack-console-foot">
+            <span data-jur-count>9 entity types</span>
+            <a href="countries/">All 19 packs <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arabic-title">
+      <div class="container">
+        <div class="arabic-panel reveal">
+          <div>
+            <p class="arabic-quote">بياناتك تبقى في بلدك.</p>
+            <p class="arabic-translation">Your data stays in your country.</p>
+          </div>
+          <div class="arabic-copy">
+            <p class="eyebrow">Arabic-first</p>
+            <h2 class="h2" id="arabic-title">Arabic is not an edge case here.</h2>
+            <p class="lede">Haven's detector includes Arabic name patterns, Gulf national IDs and bilingual address cues. The boundary should understand the language your customers actually use.</p>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Arabic name patterns built into the detector.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Gulf IDs with issuer check-digit validation.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Arabic and English address cues in the same pass.</span></li>
+            </ul>
+            <div class="arabic-example" lang="ar" dir="rtl">
+              اسمي <span class="value">نورة أحمد</span>، رقم الهوية <span class="value">784-1985-1234567-3</span>
+              <span class="arabic-arrow" dir="ltr" aria-hidden="true">↓ what leaves</span>
+              اسمي <span class="token">tok_name_d_2f8a</span>، رقم الهوية <span class="token">tok_emirates_id_d_91b4</span>
+            </div>
+            <p class="small muted" style="margin-top: 0.8rem;">The console and docs are English in v0.1. Arabic-first detection is the part that matters at the boundary.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="developers-title">
+      <div class="container developer-grid">
+        <div class="developer-copy reveal">
+          <p class="eyebrow">Developers</p>
+          <h2 class="h2" id="developers-title">Two lines. One safer prompt.</h2>
+          <p class="lede">Point an OpenAI-compatible client at Haven. No Node build, no Postgres, no sidecars. The SDKs have zero dependencies.</p>
+          <div class="developer-meta">
+            <span class="chip chip-live"><i></i> TypeScript</span>
+            <span class="chip chip-live"><i></i> Python</span>
+            <span class="chip chip-live"><i></i> OpenAPI</span>
+            <span class="chip chip-live"><i></i> Docker</span>
+          </div>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Works with the OpenAI SDK you already have.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Anthropic translation when you bring that key instead.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Policy simulation answers "would this be allowed?" without side effects.</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="developers/#quickstart">Read the quickstart <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="assets/openapi.yaml">OpenAPI spec</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Gateway example language">
+              <button type="button" role="tab" data-tab="python" aria-selected="true">Python</button>
+              <button type="button" role="tab" data-tab="typescript" aria-selected="false">TypeScript</button>
+              <button type="button" role="tab" data-tab="curl" aria-selected="false">cURL</button>
+            </div>
+            <div class="code-card">
+              <div class="code-head">
+                <span><i></i> gateway.py</span>
+                <button class="copy-btn" type="button" data-copy>Copy</button>
+              </div>
+              <div data-tab-panel="python">
+                <pre tabindex="0"><code><span class="c-key">from</span> openai <span class="c-key">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="c-str">"http://haven.internal:8080/v1"</span>,
+    api_key=HAVEN_KEY,
+)
+
+reply = client.chat.completions.create(
+    model=<span class="c-str">"gpt-4o-mini"</span>,
+    messages=[{<span class="c-str">"role"</span>: <span class="c-str">"user"</span>, <span class="c-str">"content"</span>: <span class="c-str">"Summarize ticket 8842 for sara@example.ae"</span>}],
+)
+
+<span class="c-fn">print</span>(reply.choices[<span class="c-num">0</span>].message.content)</code></pre>
+              </div>
+              <div data-tab-panel="typescript" hidden>
+                <pre tabindex="0"><code><span class="c-key">import</span> OpenAI <span class="c-key">from</span> <span class="c-str">"openai"</span>;
+
+<span class="c-key">const</span> client = <span class="c-key">new</span> OpenAI({
+  baseURL: <span class="c-str">"http://haven.internal:8080/v1"</span>,
+  apiKey: process.env.HAVEN_KEY,
+});
+
+<span class="c-key">const</span> reply = <span class="c-key">await</span> client.chat.completions.create({
+  model: <span class="c-str">"gpt-4o-mini"</span>,
+  messages: [{ role: <span class="c-str">"user"</span>, content: <span class="c-str">"Summarize ticket 8842 for sara@example.ae"</span> }],
+});</code></pre>
+              </div>
+              <div data-tab-panel="curl" hidden>
+                <pre tabindex="0"><code>curl http://haven.internal:8080/v1/chat/completions \
+  -H <span class="c-str">"Authorization: Bearer $HAVEN_KEY"</span> \
+  -H <span class="c-str">"Content-Type: application/json"</span> \
+  -d <span class="c-str">'{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Summarize ticket 8842 for sara@example.ae"}]}'</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-title">
+      <div class="container audit-grid">
+        <div class="audit-copy reveal">
+          <p class="eyebrow">Evidence</p>
+          <h2 class="h2" id="evidence-title">When they ask who saw what, show the record.</h2>
+          <p class="lede">Every tokenize, reveal, denial and DSR action is appended to a hash chain. HMAC-signed checkpoints prove the chain at a point in time.</p>
+          <ul class="control-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>AES-256-GCM at rest</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Default-deny reveals</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Purpose, role, mask, rate, time, CIDR</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Hashed API keys</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>Fail-closed redaction</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span>HMAC-signed checkpoints</span></li>
+          </ul>
+          <p class="status-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="12" r="9"/><path d="M12 17h.01"/></svg><span>v0.1 is a developer preview, not a certified compliance product. <a href="security/#limits">Read the limits →</a></span></p>
+        </div>
+        <div class="audit-card reveal">
+          <div class="audit-head">
+            <span>audit / tenant_acme</span>
+            <strong>chain verified</strong>
+          </div>
+          <div class="audit-rows" aria-label="Sample audit events">
+            <div class="audit-row"><span>0042</span><span>reveal · support · tok_email_d_7f3k</span><em>allowed</em></div>
+            <div class="audit-row"><span>0041</span><span>deny · analyst · tok_phone_d_2c9e</span><em>no_policy</em></div>
+            <div class="audit-row"><span>0040</span><span>tokenize · gateway · tok_name_d_8f2a</span><em>created</em></div>
+            <div class="audit-row"><span>0039</span><span>reveal · support · tok_email_d_4b1c</span><em>partial</em></div>
+            <div class="audit-row"><span>0038</span><span>dsr · support · cust_1042</span><em>erased</em></div>
+          </div>
+          <div class="audit-foot">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg> hash 0x7f3a…c19e</span>
+            <span>checkpoint signed 14:32 GST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Who it is for</p>
+            <h2 class="h2" id="audience-title">For the team that has to say <em>yes.</em></h2>
+            <p class="lede">The customer record has an owner. The AI roadmap has an owner. The security review has an owner. Haven is for the people who have to make all three work without pretending the data is somewhere else.</p>
+          </div>
+        </div>
+        <div class="audience-grid reveal">
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">01 / Support</span><span class="chip chip-live"><i></i> Ticket flow</span></div>
+            <h3>A customer pastes an IBAN. The agent needs four digits.</h3>
+            <p>Tokenize the ticket before it reaches the copilot. Let the agent reveal the last four under a purpose-bound policy, and leave the model with a reference it cannot reverse.</p>
+            <div class="audience-flow">
+              <div><span>ticket → model</span><b>tok_iban_d_44a0</b></div>
+              <div><span>agent reveal</span><b>•••• 0123 · audited</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">02 / AI product</span><span class="chip chip-live"><i></i> Gateway</span></div>
+            <h3>Ship the copilot without shipping the customer.</h3>
+            <p>Keep your OpenAI SDK and change the base URL. Prompts leave with stable tokens; responses come back whole. Streaming is buffered in v0.1, and we say that before you build around it.</p>
+            <div class="audience-flow">
+              <div><span>prompt out</span><b>tokenized</b></div>
+              <div><span>answer back</span><b>restored · policy checked</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">03 / Financial crime</span><span class="chip chip-live"><i></i> Batch</span></div>
+            <h3>A dispute needs a name. Analytics does not.</h3>
+            <p>Redact log batches before they reach a SIEM or warehouse. Keep equality lookup with a blind index when the investigation needs to join records without decrypting the vault.</p>
+            <div class="audience-flow">
+              <div><span>SIEM batch</span><b>redacted</b></div>
+              <div><span>vault lookup</span><b>blind index · in-region</b></div>
+            </div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-top"><span class="mono">04 / Security review</span><span class="chip chip-live"><i></i> Evidence</span></div>
+            <h3>“Who saw what, why, and from where?”</h3>
+            <p>Show a hash-chained record and a signed checkpoint, not a screenshot. Denials are evidence too. The honest limit: host access is still powerful, so protect the database and the master key.</p>
+            <div class="audience-flow">
+              <div><span>reveal request</span><b>role · purpose · network</b></div>
+              <div><span>decision</span><b>allowed or denied · chained</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="review" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-copy reveal">
+          <p class="eyebrow">Before you install</p>
+          <h2 class="h2" id="faq-title">The questions your security review will ask.</h2>
+          <p class="lede">Short answers, including the ones that make Haven look smaller than the competition. If a limit changes your deployment plan, it should change it now.</p>
+          <p class="faq-note">The full threat model and the honest v0.1 limits are in <a href="security/">Security &amp; limits</a>. The license is in the <a href="https://github.com/M0-AR/haven/blob/main/LICENSE">repository</a>.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary><span>Is Haven open source?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Haven is proprietary software. The source is published so you can inspect it, and the license permits local, non-production evaluation only. Production use, modification, redistribution or hosting it as a service requires a separate commercial license.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Where does the plaintext live?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>In the SQLite database on the host you run. Values are encrypted with AES-256-GCM; the master key is a file on disk by default. There is no Haven cloud that receives your plaintext.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can Haven read my data?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes, at the boundary. Haven must handle plaintext to detect, tokenize and reveal values, so it is not end-to-end encrypted against the operator. The protection is that reveals are deny-by-default, policy-checked and audited. The limit is that host-level access is still powerful.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does it replace my DLP or data warehouse?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Haven is a checkpoint at specific exits: prompts, log batches and API calls. It does not tail your warehouse, inspect files or proxy arbitrary HTTP in v0.1. Keep your DLP and network controls; use Haven where text leaves with identifiers attached.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What happens when the model or detector fails?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Detection and redaction errors reject the request rather than forwarding raw content upstream. Model timeouts return an error. The gateway fails closed. AI streaming is buffered in v0.1, so the full upstream response arrives before Haven synthesizes the stream.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I keep my OpenAI SDK?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes. Point an OpenAI-compatible client at Haven's base URL and keep your message format. If you bring an Anthropic key instead, Haven translates the request to the Messages API. The API surface and limits are documented in <a href="products/ai-gateway.html">the gateway page</a>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Is it production-ready?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. v0.1 is a developer preview. There is no built-in TLS, no key rotation or KMS/HSM, and no Postgres or high availability. SQLite is single-node. It is not certified against any compliance framework. Read the <a href="security/#limits">limits table</a> before using real data.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What about Arabic?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Arabic name patterns, Gulf national IDs and bilingual address cues are built into detection. Arabic-Indic digits are not normalized in v0.1, and the console is English. The part that matters at the boundary — recognizing the customer — works in Arabic today.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="deploy-title">
+      <div class="container deploy-grid">
+        <div class="deploy-copy reveal">
+          <p class="eyebrow">Deploy</p>
+          <h2 class="h2" id="deploy-title">Deploy it where the data lives.</h2>
+          <p class="lede">One Go binary, SQLite and an embedded console. Run it in Dubai, Riyadh, Frankfurt or your own rack.</p>
+          <div class="deploy-points">
+            <div class="deploy-point"><strong>Single binary</strong><span>Go + embedded console</span></div>
+            <div class="deploy-point"><strong>SQLite</strong><span>No Postgres required</span></div>
+            <div class="deploy-point"><strong>Docker</strong><span>First boot initializes</span></div>
+          </div>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="deploy/">Read the deployment guide <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="terminal">
+            <div class="terminal-head"><i></i> haven / quickstart</div>
+            <pre tabindex="0"><code><span class="prompt">$</span> make init
+<span class="comment"># creates ./data, prints the bootstrap token once</span>
+
+<span class="prompt">$</span> make run
+Haven listening on <span class="c-str">http://127.0.0.1:8080</span>
+
+<span class="comment"># open the console, paste the token, use the playground</span></code></pre>
+          </div>
+          <p class="small muted" style="margin-top: 0.9rem;">Haven does not terminate TLS. Run it behind your proxy and back up <code>master.key</code> with the database.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Start</p>
+        <h2 class="h2" id="cta-title">Start with one <em>exit.</em></h2>
+        <p class="lede">Tokenize a prompt, redact a log batch or stand up the gateway. The first protected request takes minutes.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="how-it-works/">See how it works</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · Proprietary · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="products/ai-gateway.html">AI gateway</a>
+          <a href="products/vault.html">Vault &amp; policies</a>
+          <a href="products/log-redaction.html">Log redaction</a>
+          <a href="products/audit.html">Audit &amp; evidence</a>
+          <a href="products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="countries/">Country packs</a>
+          <a href="preview.html">Preview</a>
+          <a href="live/">Live demo</a>
+          <a href="play/">Boundary Guardian</a>
+          <a href="how-it-works/">How it works</a>
+          <a href="developers/">Developers</a>
+          <a href="security/">Security</a>
+          <a href="deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/app.js" defer></script>
+  <script type="module" src="assets/boundary.js"></script>
+</body>
+</html>

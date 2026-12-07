@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demo — Haven</title>
+  <meta name="description" content="Click through the real Haven console: overview, playground, policies, audit, residency and values. Seeded data, no signup, no server.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../developers/">Developers</a>
+      <a href="../security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="../how-it-works/">How it works <span>03</span></a>
+    <a href="../developers/">Developers <span>04</span></a>
+    <a href="../security/">Security <span>05</span></a>
+    <a href="../deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Live demo</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Live demo</p>
+          <h1>The whole vault. <em>Click anything.</em></h1>
+          <p class="page-lede">Seven views from the real Haven console, running on seeded data in this browser. Change a policy, tokenize a ticket, verify the audit chain. No signup, no server, no mockups.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="console.html">Open the console <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../index.html#live">See it on the homepage</a>
+          </div>
+          <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 10-4.1-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Static demo · seeded data · nothing leaves this page</p>
+        </div>
+        <div class="page-hero-art">
+          <a class="demo-hero-shot" href="console.html" aria-label="Open the interactive Haven console demo">
+            <span class="demo-hero-chrome" aria-hidden="true"><i></i><i></i><i></i><span>app.haven.local/overview</span></span>
+            <img src="../assets/live/overview.webp" alt="Haven console overview with protected values, reveal decisions and a seven-day chart" width="1280" height="800">
+            <span class="demo-hero-open">Open the console <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="views" aria-labelledby="views-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Seven views</p>
+            <h2 class="h2" id="views-title">Start anywhere. <em>Everything works.</em></h2>
+          </div>
+          <p class="lede">Each card opens the console on that view. The sidebar works too, so you can move around the product exactly as a customer would.</p>
+        </div>
+        <div class="demo-gallery">
+        <a class="demo-card reveal" href="console.html#overview">
+          <span class="demo-card-shot"><img src="../assets/live/overview.webp" alt="Haven console Overview view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">01 · Overview</span>
+            <span class="demo-card-title">The vault at a glance</span>
+            <span class="demo-card-desc">Protected values, reveal decisions, policy count, audit events and flows. Hover the chart.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#playground">
+          <span class="demo-card-shot"><img src="../assets/live/playground.webp" alt="Haven console Playground view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">02 · Playground</span>
+            <span class="demo-card-title">Detect, tokenize, send</span>
+            <span class="demo-card-desc">Paste a support ticket, run detection, tokenize the text and send it through the gateway.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#values">
+          <span class="demo-card-shot"><img src="../assets/live/values.webp" alt="Haven console Values view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">03 · Values</span>
+            <span class="demo-card-title">Every protected value</span>
+            <span class="demo-card-desc">Tokens, masked forms, subject references and the actions policy allows.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#policies">
+          <span class="demo-card-shot"><img src="../assets/live/policies.webp" alt="Haven console Policies view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">04 · Policies</span>
+            <span class="demo-card-title">Allow, deny, simulate</span>
+            <span class="demo-card-desc">Create a rule and watch it apply. Deny wins; reveals are denied by default.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#audit">
+          <span class="demo-card-shot"><img src="../assets/live/audit.webp" alt="Haven console Audit view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">05 · Audit</span>
+            <span class="demo-card-title">Verify the chain</span>
+            <span class="demo-card-desc">Inspect the hash-chained log, verify integrity and mint a signed checkpoint.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#residency">
+          <span class="demo-card-shot"><img src="../assets/live/residency.webp" alt="Haven console Residency view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">06 · Residency</span>
+            <span class="demo-card-title">The active pack</span>
+            <span class="demo-card-desc">Country, law, timezone, currency and the egress flows the vault knows about.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="demo-card reveal" href="console.html#settings">
+          <span class="demo-card-shot"><img src="../assets/live/settings.webp" alt="Haven console Settings view" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="demo-card-body">
+            <span class="demo-card-kicker">07 · Settings</span>
+            <span class="demo-card-title">Session and controls</span>
+            <span class="demo-card-desc">The demo session, data controls and the small print behind the console.</span>
+            <span class="demo-card-link">Open view <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="try-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Four things to try</p>
+            <h2 class="h2" id="try-title">A five-minute <em>walkthrough.</em></h2>
+          </div>
+          <p class="lede">The demo is seeded, so nothing breaks. Follow the same path a support engineer or a security reviewer would.</p>
+        </div>
+        <ol class="demo-try">
+          <li class="reveal">
+            <span class="demo-try-num">01</span>
+            <h3>Run detection</h3>
+            <p>Open <a href="console.html#playground">Playground</a>, load the sample ticket and run detection. Eight entity types appear with spans and confidence.</p>
+          </li>
+          <li class="reveal">
+            <span class="demo-try-num">02</span>
+            <h3>Tokenize and send</h3>
+            <p>Tokenize the text, then send the tokenized version through the gateway. The model sees tokens, never the raw email or phone.</p>
+          </li>
+          <li class="reveal">
+            <span class="demo-try-num">03</span>
+            <h3>Write a policy</h3>
+            <p>Open <a href="console.html#policies">Policies</a>, add a deny rule for salary fields and watch it beat the allow rule. Deny always wins.</p>
+          </li>
+          <li class="reveal">
+            <span class="demo-try-num">04</span>
+            <h3>Verify the audit</h3>
+            <p>Open <a href="console.html#audit">Audit</a> and verify the hash chain. Every reveal, refusal and tokenization is in the record.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-dark cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> From demo to binary</p>
+        <h2 class="h2" id="cta-title">This is the demo. <em>The binary is the product.</em></h2>
+        <p class="lede">One Go binary, embedded console, SQLite. Run it on your laptop, in a VPC or on a single node beside the data.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../security/#limits">Read the limits</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · 19 packs · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../developers/">Developers</a>
+          <a href="../security/">Security</a>
+          <a href="../deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="../security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

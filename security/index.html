@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; limits — Haven</title>
+  <meta name="description" content="Haven's security model, threat boundaries and the honest limits of the v0.1 developer preview.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../developers/">Developers</a>
+      <a href="./">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="../how-it-works/">How it works <span>03</span></a>
+    <a href="../developers/">Developers <span>04</span></a>
+    <a href="./">Security <span>05</span></a>
+    <a href="../deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Security &amp; limits</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Security &amp; limits</p>
+          <h1>The boundary is <em>the product.</em></h1>
+          <p class="page-lede">Haven is designed around one job: keep raw identifiers inside your trust boundary when text leaves for a model, a log store or another team. Here is what it protects, and what it does not.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="#limits">Read the limits <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../products/audit.html">See the evidence</a>
+          </div>
+        </div>
+        <div class="page-hero-art">
+          <div class="hero-card">
+            <div class="hero-card-head"><span><i></i> security / v0.1</span><span>developer preview</span></div>
+            <div class="hero-card-body">
+              <div class="hero-token-table">
+                <div class="hero-token-row"><span>At rest</span><code>AES-256-GCM</code></div>
+                <div class="hero-token-row"><span>Reveals</span><code>default deny</code></div>
+                <div class="hero-token-row"><span>Keys</span><code>hashed at rest</code></div>
+                <div class="hero-token-row"><span>Audit</span><code>hash chain</code></div>
+                <div class="hero-token-row"><span>Transport</span><code>reverse proxy</code></div>
+                <div class="hero-token-row"><span>Certification</span><code>none</code></div>
+              </div>
+            </div>
+            <div class="hero-card-foot"><span>designed for the boundary</span><strong>not a certificate</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="controls-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Controls</p>
+            <h2 class="h2" id="controls-title">Six controls, one path.</h2>
+            <p class="lede">Each control is meant to make a different failure less useful to an attacker.</p>
+          </div>
+        </div>
+        <div class="info-grid reveal">
+          <article class="info-card">
+            <span class="mono">01 / At rest</span>
+            <h3>AES-256-GCM.</h3>
+            <p>Values are encrypted with associated data binding tenant, vault, field and value. The database stores ciphertext and masked previews.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">02 / Reveal</span>
+            <h3>Default deny.</h3>
+            <p>Reveal is a separate action checked against role, purpose, field, network, local time and an hourly limit.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">03 / Keys</span>
+            <h3>Hashed API keys.</h3>
+            <p>Scoped <code>hv_...</code> keys are stored as HMAC-SHA-256 hashes and bound to a tenant and role.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">04 / Audit</span>
+            <h3>Hash-chained events.</h3>
+            <p>Tokenize, reveal, denial and DSR actions append to a chain with HMAC-signed checkpoints.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">05 / Failure</span>
+            <h3>Fail closed.</h3>
+            <p>If redaction fails, the request is rejected rather than forwarded with raw values.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">06 / DSR</span>
+            <h3>Export and erase.</h3>
+            <p>Subject access and erasure are API primitives. Erasure destroys ciphertext and records the event.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="scope-title">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">In scope</p>
+          <h2 class="h2" id="scope-title">What Haven is responsible for.</h2>
+          <p class="lede">The boundary starts at the API call and ends at the response or batch you get back.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Detecting and tokenizing supported entity types.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Encrypting stored values and masking previews.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Denying reveals unless a policy allows them.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Recording decisions in the audit chain.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Rejecting a request when redaction fails.</li>
+          </ul>
+        </div>
+        <div class="split-visual reveal">
+          <div class="policy-card">
+            <div class="policy-card-head"><span>out of scope / v0.1</span><span>read this</span></div>
+            <ul class="checklist" style="padding: 1.1rem; margin: 0;">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>TLS termination, WAF or internet-facing edge.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Endpoint security, IAM or physical security.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>KMS/HSM key custody or key rotation.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Proving legal compliance for your facts.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Stopping every possible novel identifier format.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Limits</p>
+            <h2 class="h2" id="limits-title">The honest v0.1 table.</h2>
+            <p class="lede">If a limit below changes your deployment plan, it should change it before you install, not after.</p>
+          </div>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Area</th><th>v0.1 status</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>Transport</td><td>Haven does not terminate TLS.</td><td>Run it behind a TLS reverse proxy.</td></tr>
+              <tr><td>Master key</td><td>On disk by default, no rotation.</td><td>Use <code>HAVEN_MASTER_KEY</code>, restrict access and back it up.</td></tr>
+              <tr><td>Storage</td><td>SQLite, single node, no HA.</td><td>Treat it as one deployment; plan backups and downtime.</td></tr>
+              <tr><td>KMS/HSM</td><td>Not supported in v0.1.</td><td>Keep key custody in your own environment for now.</td></tr>
+              <tr><td>Streaming</td><td>Buffered SSE, not true incremental.</td><td>Expect a complete upstream response before the stream is synthesized.</td></tr>
+              <tr><td>Coverage</td><td>No HTTP egress proxy, file redaction or vendor connectors.</td><td>Use the gateway, log batch and API calls; keep other egress in your own controls.</td></tr>
+              <tr><td>Detection</td><td>Pattern-based; novel formats can be missed.</td><td>Test your own shapes and treat counts as evidence, not a guarantee.</td></tr>
+              <tr><td>Tokens</td><td>Deterministic values reveal equality.</td><td>Use per-subject vaults where unlinkability matters.</td></tr>
+              <tr><td>Audit</td><td>Hash chain, not WORM storage.</td><td>Export checkpoints and protect the database and master key.</td></tr>
+              <tr><td>Certification</td><td>Not a certified compliance product.</td><td>Do not treat it as a SOC 2 report or legal opinion.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Legal mappings in country packs are summaries, not legal advice.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="deploy-title">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow eyebrow-light">Before production</p>
+          <h2 class="h2" id="deploy-title">A short hardening checklist.</h2>
+          <p class="lede">These are the basics we would want to see before Haven handles real customer data.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Put Haven behind a TLS reverse proxy.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Move the master key into your secret manager.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Use scoped <code>hv_...</code> keys, not the bootstrap token.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Back up <code>haven.db</code>, <code>config.json</code> and <code>master.key</code> together.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>Test a restore and the audit verifier.</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-lime" href="../deploy/">Read the deploy guide <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../products/audit.html">See the audit chain</a>
+          </div>
+        </div>
+        <div class="split-visual reveal">
+          <div class="terminal">
+            <div class="terminal-head"><i></i> haven / doctor</div>
+            <pre tabindex="0"><code><span class="prompt">$</span> haven doctor --dir ./data
+Haven doctor
+  version:         0.1.0
+  data dir:        ./data
+  config:          ok (org=Acme country=AE)
+  master key:      ok (32 bytes file, mode -rw-------)
+  database:        ok (1 tenant(s))
+
+<span class="comment"># then run behind your proxy</span>
+<span class="prompt">$</span> haven serve --dir ./data --addr :8080</code></pre>
+          </div>
+          <div class="status-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="12" r="9"/><path d="M12 17h.01"/></svg>
+            <span><code>haven doctor</code> checks the data directory, database, master key and tenant count. It is not a penetration test.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Start</p>
+        <h2 class="h2" id="cta-title">Read the limits. <em>Then deploy.</em></h2>
+        <p class="lede">Haven is a v0.1 developer preview. If the boundary matches your risk model, start small and keep the key custody boring.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="../deploy/">Deploy guide <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../products/vault.html">See the vault</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · Proprietary · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../developers/">Developers</a>
+          <a href="./">Security</a>
+          <a href="../deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="./#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

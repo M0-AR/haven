@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works — Haven</title>
+  <meta name="description" content="Follow one prompt through Haven: detect, tokenize, policy-check, send references upstream, restore the response and append evidence.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="./">How it works</a>
+      <a href="../developers/">Developers</a>
+      <a href="../security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="./">How it works <span>03</span></a>
+    <a href="../developers/">Developers <span>04</span></a>
+    <a href="../security/">Security <span>05</span></a>
+    <a href="../deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>How it works</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> How it works</p>
+          <h1>One prompt. <em>Five boundaries.</em></h1>
+          <p class="page-lede">Haven is not a wrapper around a model. It is a boundary around the values you send to one. Follow a single request from your client to the provider and back.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="#flow">Follow the request <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../products/ai-gateway.html">See the gateway</a>
+          </div>
+        </div>
+        <div class="page-hero-art">
+          <div class="hero-card">
+            <div class="hero-card-head"><span><i></i> request / trace</span><span>cust_1042</span></div>
+            <div class="hero-card-body">
+              <div class="hero-token-table">
+                <div class="hero-token-row"><span>01</span><code>detect · 3 entities</code></div>
+                <div class="hero-token-row"><span>02</span><code>tokenize · vaulted</code></div>
+                <div class="hero-token-row"><span>03</span><code>policy · allowed</code></div>
+                <div class="hero-token-row"><span>04</span><code>upstream · tokens only</code></div>
+                <div class="hero-token-row"><span>05</span><code>restore · audited</code></div>
+              </div>
+            </div>
+            <div class="hero-card-foot"><span>provider saw 0 raw values</span><strong>complete</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">The request</p>
+            <h2 class="h2" id="flow-title">What happens between the prompt and the provider.</h2>
+            <p class="lede">The order matters. Detection happens before egress, restoration happens after the response, and every reveal is checked.</p>
+          </div>
+        </div>
+        <ul class="course-list reveal">
+          <li>
+            <strong>01 / Detect.</strong>
+            <p>The request enters <code>POST /v1/chat/completions</code>. The detector scans message content using the selected country pack and universal types.</p>
+          </li>
+          <li>
+            <strong>02 / Tokenize.</strong>
+            <p>Each match becomes a deterministic token. The ciphertext, mask, subject reference and blind index are stored in the local vault.</p>
+          </li>
+          <li>
+            <strong>03 / Check.</strong>
+            <p>If the request needs a reveal, the policy engine evaluates deny rules, allow rules, role, purpose, field, network, local time and rate limit.</p>
+          </li>
+          <li>
+            <strong>04 / Send.</strong>
+            <p>Only the tokenized prompt leaves Haven. The provider receives references it cannot resolve; Haven holds the mapping locally.</p>
+          </li>
+          <li>
+            <strong>05 / Restore.</strong>
+            <p>The response is scanned for tokens, values are restored where allowed, and the tokenize, reveal and denial events are appended to the audit chain.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" id="packs" aria-labelledby="packs-title">
+      <div class="container split split-top">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Country packs</p>
+          <h2 class="h2" id="packs-title">A pack is context, not a certificate.</h2>
+          <p class="lede">The pack tells the detector which local formats to look for and the policy engine which clock to use. It also carries a short law summary for orientation.</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Formats:</strong> Emirates ID, Saudi ID, Qatar ID, Egypt ID, UK NINO, US SSN, CPF, Aadhaar and more.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Timezone:</strong> policy office hours are evaluated in the pack's local time.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Currency:</strong> amounts are annotated with the local currency context.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Fallback:</strong> an unknown country uses the universal types, not a hard failure.</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="../countries/">Explore the 19 packs <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="../products/vault.html#policies">Policy details</a>
+          </div>
+        </div>
+        <div class="split-visual reveal">
+          <div class="pack-band">
+            <div class="pack-band-head"><span>5 regions · 19 packs</span><strong>v0.1</strong></div>
+            <div class="pack-rail">
+              <a class="pack-pill" href="../countries/#AE"><b>AE</b> UAE</a>
+              <a class="pack-pill" href="../countries/#SA"><b>SA</b> Saudi Arabia</a>
+              <a class="pack-pill" href="../countries/#QA"><b>QA</b> Qatar</a>
+              <a class="pack-pill" href="../countries/#EG"><b>EG</b> Egypt</a>
+              <a class="pack-pill" href="../countries/#GB"><b>GB</b> United Kingdom</a>
+              <a class="pack-pill" href="../countries/#DE"><b>DE</b> Germany</a>
+              <a class="pack-pill" href="../countries/#FR"><b>FR</b> France</a>
+              <a class="pack-pill" href="../countries/#IE"><b>IE</b> Ireland</a>
+              <a class="pack-pill" href="../countries/#NL"><b>NL</b> Netherlands</a>
+              <a class="pack-pill" href="../countries/#US"><b>US</b> United States</a>
+              <a class="pack-pill" href="../countries/#CA"><b>CA</b> Canada</a>
+              <a class="pack-pill" href="../countries/#BR"><b>BR</b> Brazil</a>
+              <a class="pack-pill" href="../countries/#IN"><b>IN</b> India</a>
+              <a class="pack-pill" href="../countries/#AU"><b>AU</b> Australia</a>
+              <a class="pack-pill" href="../countries/#SG"><b>SG</b> Singapore</a>
+              <a class="pack-pill" href="../countries/#NG"><b>NG</b> Nigeria</a>
+              <a class="pack-pill" href="../countries/#KE"><b>KE</b> Kenya</a>
+              <a class="pack-pill" href="../countries/#GH"><b>GH</b> Ghana</a>
+              <a class="pack-pill" href="../countries/#ZA"><b>ZA</b> South Africa</a>
+            </div>
+            <p class="pack-band-note">Law summaries are orientation, not legal advice.</p>
+          </div>
+          <div class="status-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="12" r="9"/><path d="M12 17h.01"/></svg>
+            <span>A pack does not enforce residency on its own. Haven is the boundary; where you deploy it is your choice.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decision-title">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">The policy decision</p>
+          <h2 class="h2" id="decision-title">Deny first. Allow second. Default deny.</h2>
+          <p class="lede">A token can be revealed only when a matching allow rule survives every deny rule. The decision is recorded whether it is allowed or not.</p>
+          <ul class="checklist">
+            <li>Deny rules are evaluated before allow rules.</li>
+            <li>No matching allow rule means deny.</li>
+            <li>Masking is applied after an allow.</li>
+            <li>Simulation does not write counters or audit events.</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="../products/vault.html#policies">Read the policy model <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="../products/audit.html">See the audit chain</a>
+          </div>
+        </div>
+        <div class="split-visual reveal">
+          <div class="policy-card">
+            <div class="policy-card-head"><span>simulate / reveal</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre tabindex="0"><code><span class="c-key">POST</span> /v1/policies/simulate
+{
+  <span class="c-str">"token"</span>: <span class="c-str">"tok_email_d_7f3k"</span>,
+  <span class="c-str">"role"</span>: <span class="c-str">"support"</span>,
+  <span class="c-str">"action"</span>: <span class="c-str">"reveal"</span>,
+  <span class="c-str">"purpose"</span>: <span class="c-str">"support_ticket_8842"</span>
+}
+
+<span class="c-com">// decision: allow · mask: partial</span>
+<span class="c-com">// no counter, no audit event</span></code></pre>
+          </div>
+          <div class="decision">
+            <div class="decision-row"><span>deny match</span><strong>stop</strong></div>
+            <div class="decision-row"><span>no allow match</span><strong>stop</strong></div>
+            <div class="decision-row"><span>allow + mask</span><strong>partial value</strong></div>
+            <div class="decision-row"><span>allowed reveal</span><strong>audit</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="choices-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow eyebrow-light">Design choices</p>
+            <h2 class="h2" id="choices-title">Small on purpose.</h2>
+            <p class="lede">The deployment model is part of the product. A boundary you cannot operate is not a boundary.</p>
+          </div>
+        </div>
+        <div class="info-grid reveal">
+          <article class="info-card">
+            <span class="mono">01 / One binary</span>
+            <h3>No control plane to run.</h3>
+            <p>The API, console, vault and gateway ship in one Go binary with an embedded console.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">02 / SQLite</span>
+            <h3>No cluster to babysit.</h3>
+            <p>Single-node storage keeps the deployment legible. It also means no HA claim in v0.1.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">03 / Local keys</span>
+            <h3>No key escrow.</h3>
+            <p>Haven does not hold a copy of your master key in a vendor cloud. You own the file and the backup.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Start</p>
+        <h2 class="h2" id="cta-title">Watch one request <em>stay local.</em></h2>
+        <p class="lede">Run the binary, send one prompt and inspect the audit event. The flow is easier to trust when you can see it.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../products/audit.html">See the evidence</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · Single binary · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="./">How it works</a>
+          <a href="../developers/">Developers</a>
+          <a href="../security/">Security</a>
+          <a href="../deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="../security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

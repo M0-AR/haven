@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers — Haven</title>
+  <meta name="description" content="Quickstart, API reference, TypeScript and Python SDKs, authentication and the OpenAI-compatible gateway.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="./">Developers</a>
+      <a href="../security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="./#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="../how-it-works/">How it works <span>03</span></a>
+    <a href="./">Developers <span>04</span></a>
+    <a href="../security/">Security <span>05</span></a>
+    <a href="../deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="./#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Developers</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> Developers</p>
+          <h1>Two SDKs. <em>One binary.</em></h1>
+          <p class="page-lede">Start the server, create a scoped key and call the API. The TypeScript and Python clients are zero-dependency; the gateway is OpenAI-compatible.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="#quickstart">Quickstart <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../assets/openapi.yaml">OpenAPI spec</a>
+          </div>
+        </div>
+        <div class="page-hero-art">
+          <div class="terminal">
+            <div class="terminal-head"><i></i> haven / init</div>
+            <pre tabindex="0"><code><span class="prompt">$</span> make init
+Haven initialized.
+  data dir:         ./data
+  country:          AE
+  console token:    boot_…
+  API key:          hv_…
+
+Next: haven serve --dir ./data
+
+<span class="prompt">$</span> make run
+Haven 0.1.0 listening on :8080 (org=Acme country=AE)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Quickstart</p>
+            <h2 class="h2" id="quickstart-title">From zero to first token.</h2>
+            <p class="lede">Go 1.26+ and a shell. No Node build, no Postgres, no Redis, no sidecar.</p>
+          </div>
+        </div>
+        <ul class="course-list reveal">
+          <li>
+            <strong>01 / Initialize.</strong>
+            <p><code>make init</code> creates <code>./data</code>, the SQLite database and <code>master.key</code>, and prints the bootstrap token once. Store it like a root credential.</p>
+          </li>
+          <li>
+            <strong>02 / Run.</strong>
+            <p><code>make run</code> starts the API and embedded console at <code>http://127.0.0.1:8080</code>. Open the console and paste the bootstrap token.</p>
+          </li>
+          <li>
+            <strong>03 / Scope a key.</strong>
+            <p>Create an application key with <code>POST /v1/keys</code>. The raw <code>hv_...</code> value is returned once; the server stores only a hash.</p>
+          </li>
+          <li>
+            <strong>04 / Call the API.</strong>
+            <p>Send <code>Authorization: Bearer &lt;bootstrap-token-or-hv-key&gt;</code> to any authenticated route. Start with <code>/v1/detect</code> or <code>/v1/tokenize</code>.</p>
+          </li>
+        </ul>
+        <div class="tabs reveal" data-tabs style="margin-top: 2rem;">
+          <div class="tab-list" role="tablist" aria-label="Quickstart shell">
+            <button type="button" role="tab" data-tab="init" aria-selected="true">Init &amp; run</button>
+            <button type="button" role="tab" data-tab="detect" aria-selected="false">Detect</button>
+            <button type="button" role="tab" data-tab="key" aria-selected="false">Scoped key</button>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span><i></i> terminal</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <div data-tab-panel="init">
+<pre tabindex="0"><code><span class="prompt">$</span> make init
+Haven initialized.
+  data dir:         ./data
+  country:          AE
+  console token:    boot_…
+  API key:          hv_…
+
+Next: haven serve --dir ./data
+
+<span class="prompt">$</span> make run
+Haven 0.1.0 listening on :8080 (org=Acme country=AE)
+
+<span class="comment"># or run the binary directly</span>
+<span class="prompt">$</span> haven serve --dir ./data --addr :8080</code></pre>
+            </div>
+            <div data-tab-panel="detect" hidden>
+<pre tabindex="0"><code><span class="prompt">$</span> TOKEN=boot_...
+
+<span class="prompt">$</span> curl -s http://127.0.0.1:8080/v1/detect \
+    -H <span class="c-str">"Authorization: Bearer $TOKEN"</span> \
+    -H <span class="c-str">"Content-Type: application/json"</span> \
+    -d <span class="c-str">'{"text":"Sarah at sarah@example.com, +971 50 123 4567"}'</span>
+
+<span class="comment"># {"matches":[{"type":"email",...}],"count":2}</span></code></pre>
+            </div>
+            <div data-tab-panel="key" hidden>
+<pre tabindex="0"><code><span class="prompt">$</span> curl -s http://127.0.0.1:8080/v1/keys \
+    -H <span class="c-str">"Authorization: Bearer $TOKEN"</span> \
+    -H <span class="c-str">"Content-Type: application/json"</span> \
+    -d <span class="c-str">'{"name":"support-bot","role":"member"}'</span>
+
+<span class="comment"># raw hv_... key returned once</span>
+<span class="comment"># store it in your secret manager</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="sdks-title">
+      <div class="container split split-top">
+        <div class="split-copy reveal">
+          <p class="eyebrow">SDKs</p>
+          <h2 class="h2" id="sdks-title">Zero dependencies. Boring on purpose.</h2>
+          <p class="lede">Both SDKs cover detection, tokenization, reveal, values, subjects, audit, policies, simulation, log redaction, flows and AI chat. They are thin clients over the same HTTP API.</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>TypeScript:</strong> <code>@havenhq/sdk</code>, fetch-based, typed results.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Python:</strong> <code>haven</code>, standard library only, sync client.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span><strong>Errors:</strong> typed error classes expose the HTTP status and response body.</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn-ink" href="../products/ai-gateway.html">See the gateway <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-dark" href="../assets/openapi.yaml">Read the spec</a>
+          </div>
+        </div>
+        <div class="split-visual reveal">
+          <div class="code-card">
+            <div class="code-head"><span><i></i> quickstart.ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre tabindex="0"><code><span class="c-key">import</span> { HavenClient } <span class="c-key">from</span> <span class="c-str">"@havenhq/sdk"</span>;
+
+<span class="c-key">const</span> haven = <span class="c-key">new</span> HavenClient({
+  baseUrl: <span class="c-str">"http://127.0.0.1:8080"</span>,
+  token: process.env.HAVEN_TOKEN!,
+});
+
+<span class="c-key">const</span> { text } = <span class="c-key">await</span> haven.tokenizeText(
+  <span class="c-str">"Email sarah@example.com"</span>,
+  { subjectRef: <span class="c-str">"cust_1042"</span> },
+);
+
+console.log(text); <span class="c-com">// Email tok_email_d_...</span></code></pre>
+          </div>
+          <div class="code-card" style="margin-top: 1rem;">
+            <div class="code-head"><span><i></i> quickstart.py</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre tabindex="0"><code><span class="c-key">from</span> haven <span class="c-key">import</span> HavenClient
+
+haven = HavenClient(
+    token=<span class="c-str">"boot_..."</span>,
+    base_url=<span class="c-str">"http://127.0.0.1:8080"</span>,
+)
+
+result = haven.tokenize_text(
+    <span class="c-str">"Email sarah@example.com"</span>,
+    subject_ref=<span class="c-str">"cust_1042"</span>,
+)
+
+<span class="c-fn">print</span>(result[<span class="c-str">"text"</span>])  <span class="c-com"># Email tok_email_d_...</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="api-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">API surface</p>
+            <h2 class="h2" id="api-title">The routes that matter first.</h2>
+            <p class="lede">All authenticated routes accept a bootstrap token or a scoped <code>hv_...</code> key. The full machine-readable spec is in <a href="../assets/openapi.yaml">openapi.yaml</a>.</p>
+          </div>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td><code>/healthz</code></td><td>Liveness and version</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/detect</code></td><td>Detect entities in text</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/tokenize</code></td><td>Tokenize one value</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/tokenize/text</code></td><td>Detect and tokenize a document</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/detokenize</code></td><td>Policy-checked reveal</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/policies/simulate</code></td><td>Test a decision without side effects</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/logs/redact</code></td><td>Redact up to 1,000 log lines</td></tr>
+              <tr><td><code>GET</code></td><td><code>/v1/audit/verify</code></td><td>Verify the hash chain</td></tr>
+              <tr><td><code>GET</code></td><td><code>/v1/export</code></td><td>Tenant evidence bundle</td></tr>
+              <tr><td><code>POST</code></td><td><code>/v1/chat/completions</code></td><td>OpenAI-compatible AI gateway</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Detection offsets are UTF-8 byte offsets. Tokens are deterministic per tenant, vault, field and value.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="auth-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow eyebrow-light">Auth</p>
+            <h2 class="h2" id="auth-title">A root token and scoped keys.</h2>
+            <p class="lede">The bootstrap token is a break-glass owner credential. Applications should use their own scoped keys.</p>
+          </div>
+        </div>
+        <div class="info-grid reveal">
+          <article class="info-card">
+            <span class="mono">Bootstrap</span>
+            <h3>Owner, break-glass.</h3>
+            <p>Printed once by <code>make init</code>, stored in <code>config.json</code>. Use it to create keys, not in application code.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">Scoped key</span>
+            <h3><code>hv_...</code>, tenant and role.</h3>
+            <p>Stored as an HMAC-SHA-256 hash. The raw key is returned once. Revoke with <code>DELETE /v1/keys/{{id}}</code>.</p>
+          </article>
+          <article class="info-card">
+            <span class="mono">Header</span>
+            <h3>One bearer format.</h3>
+            <p>All authenticated routes use <code>Authorization: Bearer &lt;token&gt;</code>. Requests are scoped to one tenant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Start</p>
+        <h2 class="h2" id="cta-title">Call the first <em>endpoint.</em></h2>
+        <p class="lede">Initialize, run, detect. The rest of the API is in the spec and the SDKs.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="#quickstart">Quickstart <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../deploy/">Deploy guide</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · Go 1.26+ · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="./">Developers</a>
+          <a href="../security/">Security</a>
+          <a href="../deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="../security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

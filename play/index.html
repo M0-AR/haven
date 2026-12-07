@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boundary Guardian — a Haven game</title>
+  <meta name="description" content="Play Boundary Guardian: tokenize sensitive data, deny salary records and keep raw values from reaching the model. A five-minute game about the Haven request path.">
+  <meta name="theme-color" content="#08120e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/play.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="play-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Haven home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+        <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">haven<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" data-nav aria-label="Primary">
+      <a href="../products/">Product</a>
+      <a href="../countries/">Countries</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../developers/">Developers</a>
+      <a href="../security/">Security</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-lime btn-sm" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="site-menu" data-menu aria-hidden="true">
+  <nav class="mobile-nav" data-nav aria-label="Mobile">
+    <a href="../products/">Product <span>01</span></a>
+    <a href="../countries/">Countries <span>02</span></a>
+    <a href="../how-it-works/">How it works <span>03</span></a>
+    <a href="../developers/">Developers <span>04</span></a>
+    <a href="../security/">Security <span>05</span></a>
+    <a href="../deploy/">Deploy <span>06</span></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p class="ar">بياناتك تبقى في بلدك.</p>
+    <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+  <main id="main">
+    <section class="page-hero play-hero" aria-labelledby="play-title">
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Boundary Guardian</span></nav>
+          <p class="eyebrow eyebrow-light"><span class="dot"></span> A Haven game · five minutes</p>
+          <h1 id="play-title">Guard the boundary. <em>Ship the tokens.</em></h1>
+          <p class="page-lede">Packets leave your vault and move toward the model. Tokenize the sensitive ones, deny salary, and let safe data pass. Three trust shields. Endless levels. The same decisions Haven makes in production.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="#play">Play Boundary Guardian <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="../live/">Open the real console</a>
+          </div>
+          <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 10-4.1-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Static game · no signup · nothing leaves this page</p>
+        </div>
+        <div class="page-hero-art">
+          <div class="play-mission" aria-label="Game rules at a glance">
+            <div class="play-mission-head"><span>Field manual</span><span class="play-mission-tag">endless</span></div>
+            <ol class="play-mission-list">
+              <li><span class="play-mission-num">01</span><div><strong>Tokenize</strong><p>Email, phone, IBAN, Emirates ID.</p></div></li>
+              <li><span class="play-mission-num">02</span><div><strong>Deny</strong><p>Salary records. Every time.</p></div></li>
+              <li><span class="play-mission-num">03</span><div><strong>Allow</strong><p>Orders, city, SKU. Leave them alone.</p></div></li>
+            </ol>
+            <div class="play-mission-flow" aria-hidden="true">
+              <span class="is-raw">raw</span><i></i><span class="is-line">policy</span><i></i><span class="is-token">token</span>
+            </div>
+            <p class="play-mission-note">A raw sensitive value crossing the line costs one trust shield.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark play-section" id="play" aria-labelledby="game-title">
+      <div class="container">
+        <div class="play-shell" data-game>
+          <div class="play-topbar">
+            <div class="play-ident">
+              <span class="play-mark" aria-hidden="true">BG</span>
+              <div>
+                <strong id="game-title">Boundary Guardian</strong>
+                <span>level <b data-hud-level>1</b></span>
+              </div>
+            </div>
+            <div class="play-hud" aria-label="Game status">
+              <div class="play-hud-item"><span>Score</span><strong data-hud-score>0</strong></div>
+              <div class="play-hud-item"><span>Trust</span><strong class="play-trust" data-hud-trust aria-label="Trust 3 of 3">◆◆◆</strong></div>
+              <div class="play-hud-item"><span>Protected</span><strong data-hud-protected>0</strong></div>
+              <div class="play-hud-item"><span>Best</span><strong data-hud-best>0</strong></div>
+            </div>
+            <div class="play-buttons">
+              <button class="play-btn" type="button" data-game-pause disabled>Pause <kbd>P</kbd></button>
+              <button class="play-btn" type="button" data-game-restart>Restart <kbd>R</kbd></button>
+            </div>
+          </div>
+
+          <div class="play-stage" data-stage tabindex="-1" aria-describedby="game-help">
+            <p class="sr-only" id="game-help">Boundary Guardian. Packets move from the vault on the left toward the model on the right. Click a sensitive packet, or press T, to tokenize it before the policy line. Click salary, or press D, to deny it. Press A to allow a safe packet. Press P to pause. Three trust shields.</p>
+            <div class="play-zone play-zone-vault" aria-hidden="true"><span>vault</span></div>
+            <div class="play-zone play-zone-model" aria-hidden="true"><span>model</span></div>
+            <div class="play-lanes" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="play-boundary" aria-hidden="true"><span>policy check</span></div>
+            <div class="play-packets" data-packets></div>
+            <p class="play-toast" data-toast role="status" aria-live="polite"></p>
+
+            <div class="play-overlay" data-overlay="intro">
+              <div class="play-overlay-inner">
+                <p class="play-kicker">A game about the request path</p>
+                <h2 class="play-overlay-title">Three rules. <em>One boundary.</em></h2>
+                <p class="play-overlay-lede">Packets leave the vault and move toward the model. Tokenize the sensitive ones, deny salary, and let safe data pass. You have three trust shields; a raw value crossing costs one.</p>
+                <div class="play-overlay-actions">
+                  <button class="btn btn-lime" type="button" data-game-start>Start the game <span class="arrow" aria-hidden="true">→</span></button>
+                  <a class="btn btn-outline-light" href="../index.html#boundary">See the 3D boundary</a>
+                </div>
+                <div class="play-legend">
+                  <div class="play-legend-item is-tokenize"><span class="play-legend-mark" aria-hidden="true">T</span><div><strong>Tokenize</strong><p>Email, phone, IBAN, Emirates ID. Click before the line.</p></div></div>
+                  <div class="play-legend-item is-deny"><span class="play-legend-mark" aria-hidden="true">D</span><div><strong>Deny</strong><p>Salary. Block it before it reaches the model.</p></div></div>
+                  <div class="play-legend-item is-safe"><span class="play-legend-mark" aria-hidden="true">A</span><div><strong>Allow</strong><p>Orders, city, SKU. Let them cross untouched.</p></div></div>
+                </div>
+                <p class="play-keys-line"><kbd>T</kbd> tokenize <kbd>D</kbd> deny <kbd>A</kbd> allow <kbd>P</kbd> pause</p>
+                <p class="play-overlay-note">No signup. No server. This page runs entirely in your browser.</p>
+              </div>
+            </div>
+
+            <div class="play-overlay" data-overlay="pause" hidden>
+              <div class="play-overlay-inner is-compact">
+                <p class="play-kicker">Boundary paused</p>
+                <h2 class="play-overlay-title">Take a breath.</h2>
+                <p class="play-overlay-lede">The packets will wait. Resume when you are ready.</p>
+                <div class="play-overlay-actions">
+                  <button class="btn btn-lime" type="button" data-game-resume>Resume <span class="arrow" aria-hidden="true">→</span></button>
+                  <button class="btn btn-outline-light" type="button" data-game-restart>Restart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="play-overlay" data-overlay="over" hidden>
+              <div class="play-overlay-inner">
+                <p class="play-kicker">Run complete</p>
+                <h2 class="play-overlay-title" data-over-title>The boundary fell.</h2>
+                <p class="play-overlay-lede" data-over-copy>Raw data reached the model. In production, the gateway would have refused the request and written the refusal to the audit log.</p>
+                <div class="play-summary">
+                  <div><span>Score</span><strong data-over-score>0</strong></div>
+                  <div><span>Protected</span><strong data-over-protected>0</strong></div>
+                  <div><span>Level</span><strong data-over-level>1</strong></div>
+                  <div><span>Best</span><strong data-over-best>0</strong></div>
+                </div>
+                <div class="play-overlay-actions">
+                  <button class="btn btn-lime" type="button" data-game-restart>Run it again <span class="arrow" aria-hidden="true">→</span></button>
+                  <a class="btn btn-outline-light" href="../live/">Open the real console</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="play-foot">
+            <div class="play-teach">
+              <div class="play-foot-head"><p class="play-foot-title">What just happened</p><span class="play-seq" data-seq>seq 0</span></div>
+              <p class="play-teach-copy" data-teach>Press start. The first packets arrive in a moment. Click one, or use T and D.</p>
+            </div>
+            <div class="play-audit">
+              <div class="play-foot-head"><p class="play-foot-title">Audit trail <span>demo chain</span></p><span class="play-chain" data-chain>chain intact · 0000</span></div>
+              <ol class="play-events" data-events><li class="is-empty">No events yet.</li></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper-2" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">What the game teaches</p>
+            <h2 class="h2" id="lessons-title">The product in <em>three moves.</em></h2>
+          </div>
+          <p class="lede">Every packet is the same decision Haven makes inline: detect, decide, record. The game just makes the clock visible.</p>
+        </div>
+        <div class="play-lessons">
+          <article class="reveal">
+            <span class="play-lesson-num">01</span>
+            <h3>Detect in context</h3>
+            <p>Emirates IDs, IBANs, Gulf phone numbers and Arabic names are recognized with country packs, not one global regex.</p>
+          </article>
+          <article class="reveal">
+            <span class="play-lesson-num">02</span>
+            <h3>Tokenize or deny</h3>
+            <p>Sensitive values become stable tokens. Deny rules win over allow rules. Salary never leaves the vault, even when another rule says yes.</p>
+          </article>
+          <article class="reveal">
+            <span class="play-lesson-num">03</span>
+            <h3>Record the decision</h3>
+            <p>Every tokenization, refusal and violation lands in a hash-chained audit log. The demo chain above is illustrative; the binary signs checkpoints.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> From game to gateway</p>
+        <h2 class="h2" id="cta-title">The game is a metaphor. <em>The binary is real.</em></h2>
+        <p class="lede">One Go binary, embedded console, SQLite. Run it on your laptop, in a VPC or on a single node beside the data.</p>
+        <div class="btn-row">
+          <a class="btn btn-lime" href="../developers/#quickstart">Run Haven <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="../live/">Try the console</a>
+        </div>
+        <p class="cta-note">v0.1 developer preview · 19 packs · Not a certified compliance product</p>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="Haven home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M5 27V14a11 11 0 0 1 22 0v13" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M11 27V15a5 5 0 0 1 10 0v12" stroke="currentColor" stroke-width="1.9" opacity=".45"/>
+            <circle cx="16" cy="20.5" r="2.1" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">haven<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Your data stays home.<br>Your AI doesn't have to.</p>
+        <p class="ar footer-ar">بياناتك تبقى في بلدك.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="../products/ai-gateway.html">AI gateway</a>
+          <a href="../products/vault.html">Vault &amp; policies</a>
+          <a href="../products/log-redaction.html">Log redaction</a>
+          <a href="../products/audit.html">Audit &amp; evidence</a>
+          <a href="../products/">All products</a>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="../countries/">Country packs</a>
+          <a href="../preview.html">Preview</a>
+          <a href="../live/">Live demo</a>
+          <a href="../play/">Boundary Guardian</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../developers/">Developers</a>
+          <a href="../security/">Security</a>
+          <a href="../deploy/">Deploy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <p class="footer-status">v0.1.0 developer preview<br>Proprietary software.<br>Not a certified compliance product.</p>
+          <a href="../security/#limits">Read the limits</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Haven. All rights reserved.</p>
+      <p>Built for data that stays home. · No cookies, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/play.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven Console</title>
+<style>
+:root{
+  --bg:#070b10;--panel:#0d141c;--panel2:#111a24;--line:#1d2a37;--line2:#263645;
+  --text:#e6edf3;--muted:#8b9cb0;--accent:#5eead4;--accent2:#818cf8;
+  --danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--radius:16px;
+  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);color:var(--text);background:var(--bg);min-height:100vh;
+  background-image:radial-gradient(1100px 600px at 15% -10%,rgba(94,234,212,.09),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(129,140,248,.09),transparent 55%);
+  -webkit-font-smoothing:antialiased;
+}
+.hidden{display:none!important}
+a{color:var(--accent);text-decoration:none}
+code,pre{font-family:var(--mono)}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:248px;flex:0 0 248px;border-right:1px solid var(--line);padding:22px 16px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;background:rgba(8,12,17,.72);backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(129,140,248,.22));border:1px solid rgba(94,234,212,.35);color:var(--accent);
+}
+.brand-name{font-weight:700;letter-spacing:.02em;font-size:17px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:.15s;
+}
+.nav-item svg{width:17px;height:17px;flex:0 0 17px}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-item.active{color:var(--text);background:linear-gradient(90deg,rgba(94,234,212,.12),rgba(129,140,248,.08));border-color:rgba(94,234,212,.22)}
+.nav-item.active svg{color:var(--accent)}
+.sidebar-foot{margin-top:auto;font-size:11.5px;color:var(--muted);padding:0 10px;display:flex;justify-content:space-between;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(52,211,153,.7);display:inline-block;margin-right:6px}
+.main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1500px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.topbar h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{
+  font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:var(--panel);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.pill.accent{color:var(--accent);border-color:rgba(94,234,212,.35);background:rgba(94,234,212,.08)}
+.btn{
+  font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),#38bdf8);color:#041014;transition:.15s;white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--panel);border-color:var(--line2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.danger{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.35);color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.view{display:none;animation:fade .18s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:16px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 60%),var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;
+}
+.card h2{font-size:14px;margin:0 0 4px;font-weight:650;letter-spacing:.01em}
+.card h3{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.stat-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.stat-value{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.stat-value.accent{color:var(--accent)}
+.stat-value.danger{color:var(--danger)}
+.stat-value.warn{color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+input,select,textarea{
+  width:100%;font:inherit;font-size:13px;color:var(--text);background:#0a1119;border:1px solid var(--line2);
+  border-radius:10px;padding:10px 12px;outline:none;transition:.15s;
+}
+input:focus,select:focus,textarea:focus{border-color:rgba(94,234,212,.55);box-shadow:0 0 0 3px rgba(94,234,212,.08)}
+textarea{resize:vertical;min-height:120px;line-height:1.55}
+.field{margin-bottom:12px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+.pre{
+  font-family:var(--mono);font-size:12px;line-height:1.6;background:#080e14;border:1px solid var(--line);
+  border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:340px;
+}
+mark.hl{background:rgba(94,234,212,.16);border-bottom:1px solid rgba(94,234,212,.65);border-radius:3px;padding:0 1px;color:#c8fff6}
+mark.hl-name,mark.hl-address,mark.hl-amount{background:rgba(129,140,248,.16);border-color:rgba(129,140,248,.65);color:#dfe3ff}
+mark.hl-credit_card,mark.hl-iban,mark.hl-emirates_id,mark.hl-saudi_id,mark.hl-qatar_id,mark.hl-egypt_id,mark.hl-us_ssn,mark.hl-uk_nino,mark.hl-aadhaar,mark.hl-cpf{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.6);color:#ffd7dd}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid rgba(29,42,55,.65);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.badge{font-size:10.5px;font-weight:650;padding:3px 8px;border-radius:999px;border:1px solid;display:inline-block;letter-spacing:.02em}
+.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.badge.deny{color:var(--danger);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.08)}
+.badge.warn{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.badge.neutral{color:var(--muted);border-color:var(--line2);background:rgba(255,255,255,.02)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;padding:4px 8px;border-radius:7px;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);color:#c7ccff}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.kv div:nth-child(even){word-break:break-word}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.error{color:var(--danger);font-size:12.5px;min-height:18px}
+.toast{
+  position:fixed;right:22px;bottom:22px;z-index:80;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);
+  background:#0d1722;color:var(--text);font-size:13px;box-shadow:0 16px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);
+  transition:.2s;pointer-events:none;max-width:380px;
+}
+.toast.show{opacity:1;transform:none}
+.toast.ok{border-color:rgba(52,211,153,.45)}
+.toast.err{border-color:rgba(251,113,133,.45)}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(2,6,10,.7);backdrop-filter:blur(6px)}
+.modal-card{width:min(620px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.modal-head h2{margin:0;font-size:15px}
+.icon-btn{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer}
+.icon-btn:hover{color:var(--text);border-color:var(--accent)}
+.gate{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:60}
+.gate-card{
+  width:min(430px,100%);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);
+  border:1px solid var(--line2);border-radius:22px;padding:30px;box-shadow:0 30px 90px rgba(0,0,0,.55);
+}
+.gate-logo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.gate h1{font-size:20px;margin:0 0 8px}
+.gate p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.gate .btn{width:100%;margin-top:12px;padding:11px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.revealed{font-family:var(--mono);font-size:15px;background:#080e14;border:1px solid var(--line2);border-radius:10px;padding:16px;word-break:break-all;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.list-item{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015);font-size:12.5px}
+.list-item .meta{color:var(--muted);font-size:11.5px}
+.pack-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.015)}
+.pack-card.active{border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.06)}
+.pack-code{font-weight:700;font-size:13px}
+.pack-name{font-size:11.5px;color:var(--muted);margin-top:2px}
+.pack-law{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
+.packs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.link-btn{background:none;border:none;color:var(--accent);font:inherit;font-size:12px;cursor:pointer;padding:0}
+.link-btn.danger{color:var(--danger)}
+@media(max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.packs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){
+  .app{display:block}.sidebar{position:static;width:auto;height:auto;flex-direction:row;align-items:center;overflow:auto;gap:14px;padding:12px}
+  .brand-sub,.sidebar-foot{display:none}.nav{flex-direction:row}.nav-item{white-space:nowrap;padding:8px 10px}
+  .main{padding:18px 16px 50px}.two,.three{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .packs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field-row{grid-template-columns:1fr}
+}
+</style>
+<style id="demo-overrides">
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.demo-menu{display:none;width:38px;height:38px;flex:0 0 38px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;place-items:center}
+.demo-menu svg{width:18px;height:18px}
+.demo-exit{white-space:nowrap}
+.demo-chart-card{margin-bottom:16px}
+.demo-chart{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:14px;padding:8px 2px 0;overflow-x:auto;min-width:0}
+.demo-chart .bar{flex:1 0 38px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:38px;border-radius:8px;outline:none}
+.demo-chart .bar:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.demo-chart .bar span{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--accent),rgba(94,234,212,.18));min-height:4px;transition:filter .15s}
+.demo-chart .bar:hover span{filter:brightness(1.15)}
+.demo-chart .bar b{font-size:10px;color:var(--muted);text-align:center;margin-top:6px;font-weight:500}
+.demo-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;border:0;padding:0;cursor:pointer}
+.demo-scrim[hidden]{display:none}
+@media (min-width: 981px) and (max-width: 1280px){
+  th,td{padding-left:6px;padding-right:6px}
+}
+@media (max-width: 1200px){
+  .two{grid-template-columns:1fr}
+}
+@media (max-width: 960px){
+  .demo-menu{display:grid}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-102%);transition:transform .2s var(--ease,ease);width:262px;flex-basis:262px;box-shadow:20px 0 60px rgba(0,0,0,.35)}
+  .sidebar.open{transform:none}
+  .main{padding:18px 16px 64px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.three{grid-template-columns:1fr}
+  .topbar{align-items:flex-start}
+  .top-actions{flex-wrap:wrap;justify-content:flex-end}
+  .topbar h1{font-size:19px}
+  .card{padding:15px}
+  .table-wrap{overflow-x:auto}
+  table{min-width:620px}
+}
+@media (max-width: 520px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-value{font-size:22px}
+  .demo-exit{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .sidebar{transition:none}
+  .view{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate hidden">
+  <div class="gate-card">
+    <div class="gate-logo">
+      <div class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div><div class="brand-name">Haven</div><div class="brand-sub">Data residency vault</div></div>
+    </div>
+    <h1>Connect to your vault</h1>
+    <p>Paste the console token printed by <code>haven init</code>, or a tenant API key.</p>
+    <input id="gate-token" type="password" placeholder="boot_... or hv_..." autocomplete="off" spellcheck="false">
+    <div id="gate-error" class="error" style="margin-top:8px"></div>
+    <button id="gate-btn" class="btn">Connect</button>
+    <div class="hint">The token stays in this browser. The console talks only to this Haven server.</div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="demo-sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div><div class="brand-name">Haven</div><div class="brand-sub">Residency vault</div></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="playground">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+        Playground
+      </button>
+      <button class="nav-item" data-view="values">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>
+        Values
+      </button>
+      <button class="nav-item" data-view="policies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Policies
+      </button>
+      <button class="nav-item" data-view="audit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+        Audit
+      </button>
+      <button class="nav-item" data-view="residency">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg>
+        Residency
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+    <div class="sidebar-foot"><span><span class="dot"></span>local vault</span><span id="nav-version"></span></div>
+  </aside>
+  <button id="demo-scrim" class="demo-scrim" type="button" aria-label="Close menu" hidden></button>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="demo-menu" class="demo-menu" type="button" aria-label="Open sidebar" aria-expanded="false" aria-controls="demo-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <div class="top-actions">
+        <span class="pill">demo data</span>
+        <span id="country-pill" class="pill accent">AE</span>
+        <button id="refresh-btn" class="btn ghost small">Refresh</button>
+        <a class="pill demo-exit" href="../index.html#live" target="_top">Exit demo</a>
+      </div>
+    </header>
+
+    <section id="view-overview" class="view active">
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">Protected values</div><div id="stat-values" class="stat-value accent">—</div></div>
+        <div class="card"><div class="stat-label">Reveals allowed</div><div id="stat-reveals" class="stat-value">—</div></div>
+        <div class="card"><div class="stat-label">Refusals</div><div id="stat-refusals" class="stat-value danger">—</div></div>
+        <div class="card"><div class="stat-label">Audit events</div><div id="stat-events" class="stat-value">—</div></div>
+        <div class="card"><div class="stat-label">Policies</div><div id="stat-policies" class="stat-value">—</div></div>
+        <div class="card"><div class="stat-label">Flows</div><div id="stat-flows" class="stat-value">—</div></div>
+      </div>
+
+      <div class="card demo-chart-card">
+        <div class="between">
+          <div><h2>Protected values · last 7 days</h2><p class="sub">Seeded demo data. Hover or focus a bar for the daily count.</p></div>
+          <span class="pill">7 days</span>
+        </div>
+        <div class="demo-chart" id="demo-chart" role="img" aria-label="Bar chart of protected values per day for the last seven days"></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Quick tokenize</h2>
+          <p class="sub">Replace a value with a stable token. The plaintext never leaves this vault.</p>
+          <form id="quick-form">
+            <div class="field"><label>Value</label><input id="quick-value" placeholder="sarah@example.com" autocomplete="off"></div>
+            <div class="field-row">
+              <div class="field"><label for="quick-field">Field</label>
+                <select id="quick-field">
+                  <option value="email">email</option><option value="phone">phone</option>
+                  <option value="name">name</option><option value="credit_card">credit_card</option>
+                  <option value="iban">iban</option><option value="emirates_id">emirates_id</option>
+                  <option value="saudi_id">saudi_id</option><option value="address">address</option>
+                  <option value="date_of_birth">date_of_birth</option>
+                </select>
+              </div>
+              <div class="field"><label>Subject reference</label><input id="quick-subject" placeholder="cust_1042" autocomplete="off"></div>
+            </div>
+            <button class="btn" type="submit">Tokenize</button>
+          </form>
+          <div id="quick-result" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Compliance pack</h2>
+          <p class="sub" id="pack-law">Loading…</p>
+          <div class="kv">
+            <div>Country</div><div id="pack-country">—</div>
+            <div>Timezone</div><div id="pack-tz">—</div>
+            <div>Currency</div><div id="pack-currency">—</div>
+          </div>
+          <h3 style="margin-top:18px">Detected entity types</h3>
+          <div id="pack-types" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <div class="between"><h2>Audit integrity</h2><span id="audit-badge" class="badge neutral">not checked</span></div>
+          <p class="sub">Every action is hash-chained. A signed checkpoint proves the chain at a point in time.</p>
+          <div class="row">
+            <button id="verify-btn" class="btn ghost small">Verify chain</button>
+            <button id="checkpoint-btn" class="btn ghost small">Signed checkpoint</button>
+          </div>
+          <div id="verify-text" class="muted mono" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <div class="between"><h2>Recent activity</h2><button class="link-btn" data-view-link="audit">Open audit</button></div>
+          <div id="recent-audit" class="list" style="margin-top:12px"><div class="empty">No events yet.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-playground" class="view">
+      <div class="grid two">
+        <div class="card">
+          <h2>Detect and redact</h2>
+          <p class="sub">Run the detector locally, then tokenize every match into this vault.</p>
+          <textarea id="pg-text" placeholder="Paste text containing customer data…"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button id="detect-btn" class="btn ghost small">Detect</button>
+            <button id="tokenize-btn" class="btn small">Tokenize text</button>
+            <button id="sample-btn" class="btn ghost small">Load sample</button>
+          </div>
+          <div id="pg-output" style="margin-top:14px"></div>
+          <div id="pg-matches" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Reveal a token</h2>
+          <p class="sub">Reveals are policy-checked, rate-limited and audited. Default is deny.</p>
+          <div class="field"><label>Token</label><input id="pg-token" placeholder="tok_email_d_…" autocomplete="off"></div>
+          <div class="field"><label>Purpose</label><input id="pg-purpose" placeholder="support_ticket_1042" autocomplete="off"></div>
+          <button id="reveal-btn" class="btn small">Reveal</button>
+          <div id="pg-reveal" style="margin-top:14px"></div>
+
+          <h3 style="margin-top:26px">AI gateway</h3>
+          <p class="sub">Prompts are tokenized before they leave. Tokens are restored only in the response.</p>
+          <textarea id="ai-prompt" style="min-height:90px" placeholder="Summarize this ticket for sarah@example.com…"></textarea>
+          <div class="row" style="margin-top:10px"><button id="ai-btn" class="btn small">Send through gateway</button></div>
+          <div id="ai-output" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-values" class="view">
+      <div class="card">
+        <div class="between">
+          <div><h2>Protected values</h2><p class="sub">Ciphertext is envelope-encrypted. Only masked forms are listed here.</p></div>
+          <form id="values-filter" class="row">
+            <input id="values-subject" placeholder="Filter by subject ref" style="width:220px" autocomplete="off">
+            <button class="btn ghost small" type="submit">Filter</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Token</th><th>Field</th><th>Masked</th><th>Subject</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="values-body"></tbody>
+          </table>
+        </div>
+        <div id="values-empty" class="empty hidden">No values match.</div>
+      </div>
+    </section>
+
+    <section id="view-policies" class="view">
+      <div class="grid two">
+        <div class="card">
+          <h2>Create policy</h2>
+          <p class="sub">Allow rules are explicit. Deny wins. Leave a list empty to match everything.</p>
+          <form id="policy-form">
+            <div class="field-row">
+              <div class="field"><label>Name</label><input id="pol-name" placeholder="Support agents" autocomplete="off"></div>
+              <div class="field"><label>Effect</label><select id="pol-effect"><option value="allow">allow</option><option value="deny">deny</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Actions (comma separated)</label><input id="pol-actions" value="reveal" autocomplete="off"></div>
+              <div class="field"><label>Roles</label><input id="pol-roles" value="owner" autocomplete="off"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Fields</label><input id="pol-fields" placeholder="email, phone" autocomplete="off"></div>
+              <div class="field"><label>Mask</label><select id="pol-mask"><option value="none">none</option><option value="last4">last4</option><option value="first2last2">first2last2</option><option value="email">email</option><option value="full">full</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Max reveals / hour</label><input id="pol-max" type="number" min="0" value="0"></div>
+              <div class="field"><label>Networks (CIDR)</label><input id="pol-networks" placeholder="10.0.0.0/8" autocomplete="off"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Time start</label><input id="pol-start" placeholder="09:00" autocomplete="off"></div>
+              <div class="field"><label>Time end</label><input id="pol-end" placeholder="17:00" autocomplete="off"></div>
+            </div>
+            <div class="field"><label>Timezone</label><input id="pol-tz" placeholder="Asia/Dubai" autocomplete="off"></div>
+            <button class="btn" type="submit">Create policy</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Policies</h2>
+          <p class="sub">Order-independent evaluation. Any matching deny blocks the action.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Effect</th><th>Actions</th><th>Roles</th><th>Mask</th><th>Limit</th><th></th></tr></thead>
+              <tbody id="policies-body"></tbody>
+            </table>
+          </div>
+          <div id="policies-empty" class="empty hidden">No policies yet. Reveals are denied by default.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-audit" class="view">
+      <div class="card">
+        <div class="between">
+          <div><h2>Audit log</h2><p class="sub">Append-only and hash-chained. Checkpoints are HMAC-signed by the master key.</p></div>
+          <div class="row">
+            <button id="audit-verify-btn" class="btn ghost small">Verify</button>
+            <button id="audit-checkpoint-btn" class="btn ghost small">Checkpoint</button>
+            <button id="export-btn" class="btn ghost small">Export</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Seq</th><th>Time</th><th>Actor</th><th>Action</th><th>Decision</th><th>Token</th><th>Reason</th><th>Hash</th></tr></thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+        <div id="audit-empty" class="empty hidden">No audit events yet.</div>
+      </div>
+    </section>
+
+    <section id="view-residency" class="view">
+      <div class="grid two">
+        <div class="card">
+          <h2>Active residency</h2>
+          <p class="sub" id="res-law">Loading…</p>
+          <div class="kv">
+            <div>Pack</div><div id="res-name">—</div>
+            <div>Timezone</div><div id="res-tz">—</div>
+            <div>Currency</div><div id="res-currency">—</div>
+          </div>
+          <h3 style="margin-top:18px">Entity types</h3>
+          <div id="res-types" class="chips"></div>
+        </div>
+        <div class="card">
+          <h2>Data flows</h2>
+          <p class="sub">Known egress paths from the vault to processors.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Source</th><th>Destination</th><th>Status</th><th>Last seen</th></tr></thead>
+              <tbody id="flows-body"></tbody>
+            </table>
+          </div>
+          <div id="flows-empty" class="empty hidden">No flows recorded.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Country packs</h2>
+        <p class="sub">Detection rules, identifiers and law mappings per jurisdiction.</p>
+        <div id="packs-grid" class="packs-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="grid two">
+        <div class="card">
+          <h2>Workspace</h2>
+          <div class="kv" style="margin-top:14px">
+            <div>Organization</div><div id="set-org">—</div>
+            <div>Tenant</div><div id="set-tenant">—</div>
+            <div>Vault</div><div id="set-vault">—</div>
+            <div>Country</div><div id="set-country">—</div>
+            <div>Version</div><div id="set-version">—</div>
+            <div>API key</div><div id="set-key">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Console token</h2>
+          <p class="sub">Replace the token stored in this browser.</p>
+          <div class="field"><label>New token</label><input id="set-token" type="password" placeholder="boot_... or hv_..." autocomplete="off"></div>
+          <div class="row">
+            <button id="save-token-btn" class="btn small">Save and reconnect</button>
+            <button id="logout-btn" class="btn danger small">Sign out</button>
+          </div>
+          <h3 style="margin-top:26px">Data</h3>
+          <p class="sub">Download a JSON export with masked values, policies, flows and the full audit chain.</p>
+          <button id="export-btn-2" class="btn ghost small">Download export</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modal-title">Details</h2><button id="modal-close" class="icon-btn">×</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="demo-api.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const state = { token: localStorage.getItem('haven_token') || '', me: null, packs: {}, view: 'overview' };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function short(s, n) { s = String(s || ''); n = n || 18; return s.length > n ? s.slice(0, n) + '…' : s; }
+function fmt(ts) { if (!ts) return '—'; const d = new Date(ts); return isNaN(d.getTime()) ? ts : d.toLocaleString(); }
+function list(s) { return String(s || '').split(',').map(x => x.trim()).filter(Boolean); }
+
+async function api(path, opts) {
+  opts = opts || {};
+  const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+  if (state.token) headers.Authorization = 'Bearer ' + state.token;
+  const res = await fetch(path, Object.assign({}, opts, {headers}));
+  if (res.status === 401) { logout(false); throw new Error('Unauthorized'); }
+  if (!res.ok) {
+    let msg = res.statusText;
+    try { const j = await res.json(); msg = j.error || msg; } catch (e) {}
+    throw new Error(msg);
+  }
+  if (res.status === 204) return null;
+  const ct = res.headers.get('content-type') || '';
+  return ct.indexOf('application/json') >= 0 ? res.json() : res.text();
+}
+
+let toastTimer;
+function toast(msg, type) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || 'ok');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 3200);
+}
+
+function showModal(title, html) {
+  $('#modal-title').textContent = title;
+  $('#modal-body').innerHTML = html;
+  $('#modal').classList.remove('hidden');
+}
+function closeModal() { $('#modal').classList.add('hidden'); }
+
+async function connect(token) {
+  state.token = String(token || '').trim();
+  if (!state.token) { $('#gate-error').textContent = 'Enter a token.'; return; }
+  try {
+    state.me = await api('/v1/me');
+    localStorage.setItem('haven_token', state.token);
+    $('#gate-error').textContent = '';
+    showApp();
+    toast('Connected to ' + (state.me.org || 'Haven'));
+  } catch (e) {
+    state.token = '';
+    localStorage.removeItem('haven_token');
+    $('#gate-error').textContent = e.message;
+  }
+}
+
+function logout(reload) {
+  state.token = '';
+  state.me = null;
+  localStorage.removeItem('haven_token');
+  $('#app').classList.add('hidden');
+  $('#gate').classList.remove('hidden');
+  if (reload !== false) $('#gate-token').focus();
+}
+
+function showApp() {
+  $('#gate').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  const me = state.me || {};
+  $('#country-pill').textContent = me.country || '—';
+  $('#nav-version').textContent = me.version ? 'v' + me.version : '';
+  fillSettings();
+  refreshAll();
+}
+
+async function refreshAll() {
+  await Promise.allSettled([loadStats(), loadPacks(), loadRecentAudit(), loadValues(), loadPolicies(), loadAudit(), loadFlows()]);
+}
+
+async function loadStats() {
+  try {
+    const s = await api('/v1/stats');
+    $('#stat-values').textContent = s.values;
+    $('#stat-reveals').textContent = s.reveals;
+    $('#stat-refusals').textContent = s.refusals;
+    $('#stat-events').textContent = s.events;
+    $('#stat-policies').textContent = s.policies;
+    $('#stat-flows').textContent = s.flows;
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function loadPacks() {
+  try {
+    const d = await api('/v1/packs');
+    state.packs = d.packs || {};
+    renderActivePack();
+    renderPacks();
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+function activePack() {
+  const me = state.me || {};
+  return (me.pack && me.pack.code) ? me.pack : (state.packs[me.country] || null);
+}
+
+function renderActivePack() {
+  const p = activePack();
+  if (!p) return;
+  $('#pack-law').textContent = p.law || '—';
+  $('#pack-country').textContent = (p.name || '') + ' (' + p.code + ')';
+  $('#pack-tz').textContent = p.timezone || '—';
+  $('#pack-currency').textContent = p.currency || '—';
+  $('#pack-types').innerHTML = (p.types || []).map(t => '<span class="chip">' + esc(t) + '</span>').join('');
+  $('#res-law').textContent = p.law || '—';
+  $('#res-name').textContent = (p.name || '') + ' (' + p.code + ')';
+  $('#res-tz').textContent = p.timezone || '—';
+  $('#res-currency').textContent = p.currency || '—';
+  $('#res-types').innerHTML = (p.types || []).map(t => '<span class="chip">' + esc(t) + '</span>').join('');
+}
+
+function renderPacks() {
+  const active = (state.me && state.me.country) || '';
+  const packs = Object.values(state.packs).sort((a, b) => a.code.localeCompare(b.code));
+  $('#packs-grid').innerHTML = packs.map(p =>
+    '<div class="pack-card ' + (p.code === active ? 'active' : '') + '">' +
+      '<div class="pack-code">' + esc(p.code) + '</div>' +
+      '<div class="pack-name">' + esc(p.name) + '</div>' +
+      '<div class="pack-law">' + esc(p.law) + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+async function loadRecentAudit() {
+  try {
+    const d = await api('/v1/audit?limit=6');
+    const events = d.events || [];
+    if (!events.length) { $('#recent-audit').innerHTML = '<div class="empty">No events yet.</div>'; return; }
+    $('#recent-audit').innerHTML = events.map(e =>
+      '<div class="list-item"><div><div>' + esc(e.action) + ' · ' + esc(e.actor) + '</div>' +
+      '<div class="meta">' + fmt(e.ts) + (e.token ? ' · ' + esc(short(e.token, 24)) : '') + '</div></div>' +
+      '<span class="badge ' + (e.decision === 'allow' ? 'ok' : 'deny') + '">' + esc(e.decision) + '</span></div>'
+    ).join('');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function loadValues(subject) {
+  try {
+    const q = subject ? '?subject_ref=' + encodeURIComponent(subject) + '&limit=100' : '?limit=100';
+    const d = await api('/v1/values' + q);
+    const values = d.values || [];
+    $('#values-empty').classList.toggle('hidden', values.length > 0);
+    $('#values-body').innerHTML = values.map(v =>
+      '<tr>' +
+        '<td class="mono" title="' + esc(v.token) + '">' + esc(short(v.token, 26)) + '</td>' +
+        '<td>' + esc(v.field) + '</td>' +
+        '<td class="mono">' + esc(v.masked || '—') + '</td>' +
+        '<td>' + esc(v.subject_ref || '—') + '</td>' +
+        '<td class="muted">' + fmt(v.created_at) + '</td>' +
+        '<td><div class="actions">' +
+          '<button class="link-btn" data-copy="' + esc(v.token) + '">copy</button>' +
+          '<button class="link-btn" data-action="reveal" data-token="' + esc(v.token) + '">reveal</button>' +
+          '<button class="link-btn danger" data-action="erase" data-token="' + esc(v.token) + '">erase</button>' +
+        '</div></td>' +
+      '</tr>'
+    ).join('');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function loadPolicies() {
+  try {
+    const d = await api('/v1/policies');
+    const ps = d.policies || [];
+    $('#policies-empty').classList.toggle('hidden', ps.length > 0);
+    $('#policies-body').innerHTML = ps.map(p =>
+      '<tr>' +
+        '<td>' + esc(p.name) + '</td>' +
+        '<td><span class="badge ' + (p.effect === 'allow' ? 'ok' : 'deny') + '">' + esc(p.effect) + '</span></td>' +
+        '<td class="muted">' + esc((p.actions || []).join(', ') || 'all') + '</td>' +
+        '<td class="muted">' + esc((p.roles || []).join(', ') || 'all') + '</td>' +
+        '<td class="mono">' + esc(p.mask || 'none') + '</td>' +
+        '<td class="muted">' + (p.max_per_hour ? p.max_per_hour + '/h' : '—') + '</td>' +
+        '<td><button class="link-btn danger" data-policy="' + esc(p.id) + '">delete</button></td>' +
+      '</tr>'
+    ).join('');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function loadAudit() {
+  try {
+    const d = await api('/v1/audit?limit=200');
+    const events = d.events || [];
+    $('#audit-empty').classList.toggle('hidden', events.length > 0);
+    $('#audit-body').innerHTML = events.map(e =>
+      '<tr>' +
+        '<td class="mono">' + e.seq + '</td>' +
+        '<td class="muted">' + fmt(e.ts) + '</td>' +
+        '<td>' + esc(e.actor) + '</td>' +
+        '<td>' + esc(e.action) + '</td>' +
+        '<td><span class="badge ' + (e.decision === 'allow' ? 'ok' : 'deny') + '">' + esc(e.decision) + '</span></td>' +
+        '<td class="mono" title="' + esc(e.token || '') + '">' + esc(short(e.token || '—', 22)) + '</td>' +
+        '<td class="muted">' + esc(e.reason || '—') + '</td>' +
+        '<td class="mono" title="' + esc(e.hash) + '">' + esc(short(e.hash, 12)) + '</td>' +
+      '</tr>'
+    ).join('');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function loadFlows() {
+  try {
+    const d = await api('/v1/flows');
+    const flows = d.flows || [];
+    $('#flows-empty').classList.toggle('hidden', flows.length > 0);
+    $('#flows-body').innerHTML = flows.map(f =>
+      '<tr><td>' + esc(f.name) + '</td><td class="muted">' + esc(f.source) + '</td><td class="muted">' + esc(f.destination) + '</td>' +
+      '<td><span class="badge neutral">' + esc(f.status) + '</span></td><td class="muted">' + fmt(f.last_seen) + '</td></tr>'
+    ).join('');
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+function fillSettings() {
+  const me = state.me || {};
+  $('#set-org').textContent = me.org || '—';
+  $('#set-tenant').textContent = (me.tenant && (me.tenant.name + ' · ' + me.tenant.id)) || '—';
+  $('#set-vault').textContent = me.vault_id || '—';
+  $('#set-country').textContent = me.country || '—';
+  $('#set-version').textContent = me.version || '—';
+  $('#set-key').textContent = me.key ? (me.key.name + ' · ' + me.key.role) : '—';
+}
+
+function switchView(view) {
+  state.view = view;
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  const titles = {overview:'Overview', playground:'Playground', values:'Values', policies:'Policies', audit:'Audit', residency:'Residency', settings:'Settings'};
+  $('#page-title').textContent = titles[view] || 'Haven';
+  if (view === 'overview') { loadStats(); loadRecentAudit(); }
+  if (view === 'values') loadValues($('#values-subject').value.trim());
+  if (view === 'policies') loadPolicies();
+  if (view === 'audit') loadAudit();
+  if (view === 'residency') { loadPacks(); loadFlows(); }
+  if (view === 'settings') fillSettings();
+  try { history.replaceState(null, '', '#' + view); } catch (e) {}
+}
+
+window.addEventListener('hashchange', () => {
+  const view = location.hash.replace('#', '');
+  if (view && document.getElementById('view-' + view)) switchView(view);
+});
+
+function highlight(text, matches) {
+  let out = '';
+  let cursor = 0;
+  for (const m of matches) {
+    const idx = text.indexOf(m.value, cursor);
+    if (idx < 0) continue;
+    out += esc(text.slice(cursor, idx));
+    out += '<mark class="hl hl-' + esc(m.type) + '">' + esc(m.value) + '</mark>';
+    cursor = idx + m.value.length;
+  }
+  return out + esc(text.slice(cursor));
+}
+
+function matchesTable(matches) {
+  if (!matches.length) return '<div class="empty">No matches.</div>';
+  return '<div class="table-wrap"><table><thead><tr><th>Type</th><th>Value</th><th>Confidence</th><th>Country</th><th>Span</th></tr></thead><tbody>' +
+    matches.map(m => '<tr><td>' + esc(m.type) + '</td><td class="mono">' + esc(m.value) + '</td><td>' + Math.round((m.confidence || 0) * 100) + '%</td><td>' + esc(m.country || '—') + '</td><td class="muted">' + m.start + '–' + m.end + '</td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+$$('.nav-item').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+$$('[data-view-link]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.viewLink)));
+
+$('#gate-btn').addEventListener('click', () => connect($('#gate-token').value));
+$('#gate-token').addEventListener('keydown', e => { if (e.key === 'Enter') connect($('#gate-token').value); });
+$('#refresh-btn').addEventListener('click', () => { refreshAll(); toast('Refreshed'); });
+$('#modal-close').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+
+$('#quick-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    const out = await api('/v1/tokenize', {method: 'POST', body: JSON.stringify({
+      value: $('#quick-value').value, field: $('#quick-field').value, subject_ref: $('#quick-subject').value
+    })});
+    $('#quick-result').innerHTML = '<div class="pre">' + esc(out.token) + '</div>' +
+      '<div class="row" style="margin-top:8px"><span class="badge ok">' + esc(out.type) + '</span>' +
+      '<span class="muted mono">' + esc(out.masked) + '</span>' +
+      '<button class="link-btn" data-copy="' + esc(out.token) + '">copy token</button></div>';
+    toast('Tokenized');
+    loadStats(); loadValues();
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#values-filter').addEventListener('submit', e => { e.preventDefault(); loadValues($('#values-subject').value.trim()); });
+
+$('#values-body').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const token = btn.dataset.token;
+  if (btn.dataset.action === 'reveal') {
+    try {
+      const r = await api('/v1/detokenize', {method: 'POST', body: JSON.stringify({token: token, purpose: 'console'})});
+      showModal('Revealed value', '<div class="revealed">' + esc(r.value) + '</div><div class="row"><span class="badge neutral">mask: ' + esc(r.mask) + '</span><button class="link-btn" data-copy="' + esc(r.value) + '">copy value</button></div>');
+      loadStats(); loadAudit();
+    } catch (err) { toast(err.message, 'err'); }
+  }
+  if (btn.dataset.action === 'erase') {
+    if (!confirm('Erase this value permanently?')) return;
+    try {
+      await api('/v1/values/erase', {method: 'POST', body: JSON.stringify({token: token})});
+      toast('Value erased');
+      loadValues(); loadStats(); loadAudit();
+    } catch (err) { toast(err.message, 'err'); }
+  }
+});
+
+$('#policy-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('/v1/policies', {method: 'POST', body: JSON.stringify({
+      name: $('#pol-name').value || 'policy',
+      effect: $('#pol-effect').value,
+      actions: list($('#pol-actions').value),
+      roles: list($('#pol-roles').value),
+      fields: list($('#pol-fields').value),
+      mask: $('#pol-mask').value,
+      max_per_hour: parseInt($('#pol-max').value || '0', 10),
+      networks: list($('#pol-networks').value),
+      time_start: $('#pol-start').value,
+      time_end: $('#pol-end').value,
+      timezone: $('#pol-tz').value
+    })});
+    toast('Policy created');
+    $('#policy-form').reset();
+    $('#pol-actions').value = 'reveal';
+    $('#pol-roles').value = 'owner';
+    loadPolicies(); loadStats(); loadAudit();
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#policies-body').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-policy]');
+  if (!btn) return;
+  if (!confirm('Delete this policy?')) return;
+  try {
+    await api('/v1/policies/' + encodeURIComponent(btn.dataset.policy), {method: 'DELETE'});
+    toast('Policy deleted');
+    loadPolicies(); loadStats(); loadAudit();
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#verify-btn').addEventListener('click', verifyChain);
+$('#audit-verify-btn').addEventListener('click', verifyChain);
+async function verifyChain() {
+  try {
+    const r = await api('/v1/audit/verify');
+    $('#audit-badge').className = 'badge ' + (r.ok ? 'ok' : 'deny');
+    $('#audit-badge').textContent = r.ok ? 'verified' : 'broken';
+    $('#verify-text').textContent = r.message + ' · ' + r.count + ' events';
+    toast(r.ok ? 'Audit chain verified' : 'Audit chain broken', r.ok ? 'ok' : 'err');
+  } catch (err) { toast(err.message, 'err'); }
+}
+
+async function checkpoint() {
+  try {
+    const cp = await api('/v1/audit/checkpoint', {method: 'POST'});
+    showModal('Signed checkpoint', '<div class="pre">' + esc(JSON.stringify(cp, null, 2)) + '</div>');
+  } catch (err) { toast(err.message, 'err'); }
+}
+$('#checkpoint-btn').addEventListener('click', checkpoint);
+$('#audit-checkpoint-btn').addEventListener('click', checkpoint);
+
+async function exportData() {
+  try {
+    const res = await fetch('/v1/export', {headers: {Authorization: 'Bearer ' + state.token}});
+    if (!res.ok) throw new Error('Export failed');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'haven-export.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Export downloaded');
+  } catch (err) { toast(err.message, 'err'); }
+}
+$('#export-btn').addEventListener('click', exportData);
+$('#export-btn-2').addEventListener('click', exportData);
+
+$('#sample-btn').addEventListener('click', () => {
+  $('#pg-text').value = 'Hello, my name is Sarah Al Mansoori. You can reach me at sarah@example.com or +971 50 123 4567. My card is 4111 1111 1111 1111 and IBAN GB82WEST12345698765432. Born 1990-05-12. اسمي نورة أحمد. Address: Villa 12, Al Wasl Road, Dubai. Amount AED 1,250.50';
+});
+
+$('#detect-btn').addEventListener('click', async () => {
+  const text = $('#pg-text').value;
+  try {
+    const d = await api('/v1/detect', {method: 'POST', body: JSON.stringify({text: text})});
+    $('#pg-output').innerHTML = '<div class="pre">' + highlight(text, d.matches || []) + '</div>';
+    $('#pg-matches').innerHTML = '<div class="between"><h3 style="margin:0">Matches · ' + d.count + '</h3></div>' + matchesTable(d.matches || []);
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#tokenize-btn').addEventListener('click', async () => {
+  const text = $('#pg-text').value;
+  try {
+    const d = await api('/v1/tokenize/text', {method: 'POST', body: JSON.stringify({text: text})});
+    $('#pg-output').innerHTML = '<div class="pre">' + esc(d.text) + '</div>';
+    $('#pg-matches').innerHTML = matchesTable((d.matches || []).map(m => ({type: m.type, value: m.masked, confidence: null, country: '', start: m.start, end: m.end})));
+    toast('Text tokenized');
+    loadStats(); loadValues(); loadAudit();
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#reveal-btn').addEventListener('click', async () => {
+  try {
+    const r = await api('/v1/detokenize', {method: 'POST', body: JSON.stringify({token: $('#pg-token').value.trim(), purpose: $('#pg-purpose').value.trim()})});
+    $('#pg-reveal').innerHTML = '<div class="pre">' + esc(r.value) + '</div>';
+    loadStats(); loadAudit();
+  } catch (err) { $('#pg-reveal').innerHTML = '<div class="error">' + esc(err.message) + '</div>'; }
+});
+
+$('#ai-btn').addEventListener('click', async () => {
+  const prompt = $('#ai-prompt').value;
+  try {
+    const r = await api('/v1/chat/completions', {method: 'POST', body: JSON.stringify({
+      model: 'gpt-4o-mini', messages: [{role: 'user', content: prompt}]
+    })});
+    const content = r && r.choices && r.choices[0] && r.choices[0].message ? r.choices[0].message.content : JSON.stringify(r);
+    $('#ai-output').innerHTML = '<div class="pre">' + esc(content) + '</div>';
+    loadStats(); loadAudit();
+  } catch (err) { $('#ai-output').innerHTML = '<div class="error">' + esc(err.message) + '</div>'; }
+});
+
+$('#save-token-btn').addEventListener('click', () => connect($('#set-token').value));
+$('#logout-btn').addEventListener('click', () => logout(true));
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-copy]');
+  if (!el) return;
+  const value = el.dataset.copy;
+  if (navigator.clipboard) navigator.clipboard.writeText(value).then(() => toast('Copied')).catch(() => toast('Copy failed', 'err'));
+});
+
+(async function init() {
+  try {
+    state.me = await api('/v1/me');
+    showApp();
+    const initial = location.hash.replace('#', '');
+    if (initial && document.getElementById('view-' + initial)) switchView(initial);
+    return;
+  } catch (e) {
+    $('#gate').classList.remove('hidden');
+    $('#gate-error').textContent = 'The demo data did not load. Open the full demo from the website.';
+    $('#gate-token').focus();
+  }
+})();
+
+const demoMenu = $('#demo-menu');
+const demoSidebar = $('#demo-sidebar');
+const demoScrim = $('#demo-scrim');
+function setDemoMenu(open) {
+  demoSidebar.classList.toggle('open', open);
+  demoScrim.hidden = !open;
+  demoMenu.setAttribute('aria-expanded', String(open));
+  demoMenu.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+}
+demoMenu.addEventListener('click', () => setDemoMenu(!demoSidebar.classList.contains('open')));
+demoScrim.addEventListener('click', () => setDemoMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDemoMenu(false); });
+$$('.nav-item').forEach(b => b.addEventListener('click', () => setDemoMenu(false)));
+</script>
+</body>
+</html>
